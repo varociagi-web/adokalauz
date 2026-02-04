@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vállalkozói Adókalauz 2026</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: #f5f5f5;
+padding: 20px;
+min-height: 100vh;
+color: #333;
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+}
+header {
+background: white;
+padding: 25px;
+border-radius: 15px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+margin-bottom: 30px;
+text-align: center;
+border: 3px solid #4ade80;
+}
+h1 {
+color: #2d3748;
+font-size: 2.5em;
+margin-bottom: 10px;
+}
+.subtitle {
+color: #718096;
+font-size: 1.1em;
+}
+
+/* FŐOLDAL DÖNTÉSI CSEMPÉK */
+.decision-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 20px;
+max-width: 800px;
+margin: 0 auto 40px auto;
+}
+.decision-card {
+background: white;
+border-radius: 15px;
+padding: 30px;
+cursor: pointer;
+transition: all 0.3s;
+box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+border-left: 6px solid #4ade80;
+display: flex;
+align-items: center;
+gap: 20px;
+}
+.decision-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 20px rgba(74, 222, 128, 0.3);
+}
+.decision-card-icon {
+font-size: 3em;
+}
+.decision-card-content h2 {
+color: #2d3748;
+font-size: 1.5em;
+margin-bottom: 10px;
+}
+.decision-card-content p {
+color: #718096;
+font-size: 0.95em;
+}
+
+/* SZÍNES BORDEREK */
+.card-afa { border-left-color: #3b82f6; }
+.card-ev { border-left-color: #2dd4bf; }
+.card-tarsasag { border-left-color: #a78bfa; }
+
+/* ADÓZÁSI FORMA CSEMPÉK */
+.adozas-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+max-width: 1000px;
+margin: 30px auto;
+}
+.adozas-card {
+background: white;
+border-radius: 15px;
+padding: 25px;
+cursor: pointer;
+transition: all 0.3s;
+box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+border-top: 5px solid #4ade80;
+}
+.adozas-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.adozas-card.active .adozas-details {
+display: block !important;
+}
+.adozas-card.active h3 span {
+transform: rotate(180deg);
+display: inline-block;
+transition: transform 0.3s;
+}
+.adozas-card h3 {
+color: #2d3748;
+font-size: 1.4em;
+margin-bottom: 15px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.adozas-card-content {
+color: #4a5568;
+font-size: 0.9em;
+line-height: 1.6;
+}
+
+/* VISSZA GOMB */
+.back-button {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: #4ade80;
+color: white;
+padding: 12px 24px;
+border-radius: 10px;
+border: none;
+font-size: 1em;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s;
+margin: 20px auto;
+display: block;
+width: fit-content;
+}
+.back-button:hover {
+background: #22c55e;
+transform: translateY(-2px);
+}
+
+/* ELVÁLASZTÓ */
+.separator {
+margin: 50px 0 30px 0;
+border-top: 3px dashed #e2e8f0;
+padding-top: 30px;
+}
+.separator h2 {
+text-align: center;
+color: #718096;
+font-size: 1.4em;
+margin-bottom: 25px;
+}
+
+/* KATEGÓRIA KÁRTYÁK (Alap, Munkaügyi) */
+.category-card {
+background: white;
+border-radius: 15px;
+padding: 25px;
+cursor: pointer;
+transition: all 0.3s;
+box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+border-top: 4px solid #4ade80;
+margin-bottom: 20px;
+}
+.category-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.category-card h2 {
+color: #2d3748;
+font-size: 1.5em;
+margin-bottom: 15px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.category-content {
+display: none;
+margin-top: 15px;
+padding-top: 15px;
+border-top: 2px solid #e2e8f0;
+}
+.category-card.active .category-content {
+display: block;
+}
+
+/* LENYEG BOXOK */
+.lenyeg-box {
+background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+padding: 18px;
+border-radius: 10px;
+margin: 15px 0;
+border: 3px solid #16a34a;
+color: white;
+}
+.lenyeg-box h4 {
+font-size: 1.15em;
+margin-bottom: 8px;
+}
+.lenyeg-content {
+background: rgba(255,255,255,0.15);
+border-radius: 8px;
+padding: 14px;
+margin-top: 10px;
+font-size: 0.95em;
+line-height: 1.6;
+}
+
+/* REJTETT SZEKCIÓK */
+.hidden {
+display: none !important;
+}
+
+/* TABLET ÉS MOBIL */
+@media (max-width: 768px) {
+.decision-card {
+flex-direction: column;
+text-align: center;
+}
+.adozas-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<header>
+<h1>📊 Vállalkozói Adókalauz 2026</h1>
+<div class="subtitle">Praktikus információk és eszközök</div>
+</header>
+
+<!-- DÖNTÉSI CSEMPÉK - FŐOLDAL -->
+<div id="decision-section">
+<div class="decision-grid">
+
+<!-- EGYÉNI VÁLLALKOZÓ -->
+<div class="decision-card card-ev" onclick="showSection('ev')">
+<div class="decision-card-icon">👤</div>
+<div class="decision-card-content">
+<h2>Egyéni Vállalkozó</h2>
+<p>KATA, Átalányadó vagy VSZJA? Válaszd ki a számodra legmegfelelőbb adózási formát!</p>
+</div>
+</div>
+
+<!-- GAZDASÁGI TÁRSASÁG -->
+<div class="decision-card card-tarsasag" onclick="showSection('tarsasag')">
+<div class="decision-card-icon">🏢</div>
+<div class="decision-card-content">
+<h2>Gazdasági Társaság</h2>
+<p>Kft, Bt, Rt? Ismerd meg a TAO és KIVA adózási formákat!</p>
+</div>
+</div>
+
+<!-- ÁFA -->
+<div class="decision-card card-afa" onclick="showSection('afa')">
+<div class="decision-card-icon">🧾</div>
+<div class="decision-card-content">
+<h2>ÁFA - Áfás vagy nem áfás?</h2>
+<p>Tudd meg, mikor éri meg az ÁFA alanyiság és mikor maradj alanyi mentes!</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ÁFA SZEKCIÓ -->
+<div id="afa-section" class="hidden">
+<button class="back-button" onclick="showSection('main')">← Vissza a főoldalra</button>
+<div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); border: 3px solid #3b82f6;">
+<h2 style="color: #2d3748; font-size: 2em; margin-bottom: 20px; text-align: center;">🧾 ÁFA - Áfás vagy nem áfás?</h2>
+<div class="category-content">
+
+<!-- BEVEZETŐ -->
+<div style="background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); padding: 18px; border-radius: 10px; margin: 10px 0 20px 0; border: 3px solid #16a34a;">
+<div style="color: white; font-weight: bold; font-size: 1.15em; margin-bottom: 8px;">🧾 Mi az ÁFA és mikor kell dönteni róla?</div>
+<div style="background: rgba(255,255,255,0.15); border-radius: 8px; padding: 14px; margin-top: 10px;">
+<div style="color: white; font-size: 0.95em; line-height: 1.6;">
+
+<div style="margin-bottom: 12px;">
+<strong>Mi az ÁFA?</strong><br>
+Az Általános Forgalmi Adó (ÁFA) egy forgalmi adó, amit a termék/szolgáltatás árához hozzáadnak. Jelenleg 27% (egyes termékek 18% vagy 5%).
+</div>
+
+<div>
+<strong>Mikor kell dönteni?</strong><br>
+📌 <strong>20 millió Ft/év bevételig</strong> választhatsz: lehetsz alanyi ÁFA mentes VAGY önként ÁFA alany.<br>
+⚠️ <strong>20 millió Ft felett</strong> KÖTELEZŐ ÁFA alany lenni!
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ÖSSZEHASONLÍTÓ TÁBLÁZAT -->
+<div style="margin: 20px 0;">
+<h3 style="color: #2d3748; margin-bottom: 15px; text-align: center;">📊 Alanyi mentes vs. ÁFA alany - Összehasonlítás</h3>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th style="width: 30%;">Szempont</th>
+<th style="background: #f59e0b; width: 35%;">🚫 Alanyi ÁFA mentes</th>
+<th style="background: #4ade80; width: 35%;">✅ ÁFA alany</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bevételi határ</strong></td>
+<td>Max <strong>20 millió Ft/év</strong></td>
+<td><strong>Nincs korlát</strong></td>
+</tr>
+<tr>
+<td><strong>Számlázás</strong></td>
+<td>✅ Egyszerű (nincs ÁFA a számlán)</td>
+<td>⚠️ Bonyolultabb (ÁFA külön tüntetendő fel)</td>
+</tr>
+<tr>
+<td><strong>ÁFA bevallás</strong></td>
+<td>❌ <strong>Nincs</strong> (nem kell bevallani)</td>
+<td>✅ <strong>Van</strong> (havonta vagy negyedévente)</td>
+</tr>
+<tr>
+<td><strong>ÁFA levonás</strong></td>
+<td>❌ <strong>Nem vonhatod le</strong> a költségekből</td>
+<td>✅ <strong>Levonható</strong> a beszerzéseid ÁFA-ja</td>
+</tr>
+<tr>
+<td><strong>Ügyfélkör</strong></td>
+<td>✅ <strong>B2C jobb</strong> (magánszemélyek)</td>
+<td>✅ <strong>B2B jobb</strong> (cégek)</td>
+</tr>
+<tr>
+<td><strong>Adminisztráció</strong></td>
+<td>✅ <strong>Kevés</strong></td>
+<td>⚠️ <strong>Több</strong> (bevallások, nyilvántartás)</td>
+</tr>
+<tr>
+<td><strong>Árak versenyképessége</strong></td>
+<td>✅ Alacsonyabb ár (nincs ÁFA)</td>
+<td>⚠️ Magasabb ár (ÁFA hozzáadódik)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- MIKOR MELYIK ÉRI MEG? -->
+<div style="margin: 30px 0;">
+<h3 style="color: #2d3748; margin-bottom: 20px; text-align: center;">🤔 Mikor melyik éri meg?</h3>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+
+<!-- ALANYI MENTES -->
+<div style="background: #fef3c7; border: 3px solid #f59e0b; border-radius: 12px; padding: 20px;">
+<div style="text-align: center; font-size: 2em; margin-bottom: 10px;">🚫</div>
+<h4 style="color: #92400e; text-align: center; margin-bottom: 15px;">Alanyi ÁFA mentes</h4>
+<div style="color: #78350f; font-size: 0.95em; line-height: 1.8;">
+<div style="margin-bottom: 8px;">✅ Ha <strong>főleg magánszemélyeknek</strong> dolgozol</div>
+<div style="margin-bottom: 8px;">✅ Ha <strong>alacsony bevételű</strong> vagy (&lt; 20M Ft)</div>
+<div style="margin-bottom: 8px;">✅ Ha <strong>kevés költséged</strong> van (nincs mit levonni)</div>
+<div>✅ Ha <strong>egyszerű adminisztrációt</strong> akarsz</div>
+</div>
+</div>
+
+<!-- ÁFA ALANY -->
+<div style="background: #dcfce7; border: 3px solid #22c55e; border-radius: 12px; padding: 20px;">
+<div style="text-align: center; font-size: 2em; margin-bottom: 10px;">✅</div>
+<h4 style="color: #166534; text-align: center; margin-bottom: 15px;">ÁFA alany</h4>
+<div style="color: #14532d; font-size: 0.95em; line-height: 1.8;">
+<div style="margin-bottom: 8px;">✅ Ha <strong>főleg cégeknek</strong> dolgozol (B2B)</div>
+<div style="margin-bottom: 8px;">✅ Ha <strong>magas költségeid</strong> vannak (ÁFA-t levonhatsz)</div>
+<div style="margin-bottom: 8px;">✅ Ha <strong>20M Ft feletti</strong> bevételed van</div>
+<div>✅ Ha <strong>bővíteni</strong> akarsz (nincs bevételi korlát)</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- FONTOS TUDNIVALÓK -->
+<div class="data-item" style="cursor: pointer; background: #fef3c7; border-left: 4px solid #f59e0b;" onclick="event.stopPropagation(); toggleSubSection('afa-fontos')">
+<div class="data-label">⚠️ Fontos tudnivalók az ÁFA-ról <span style="float: right;">▼</span></div>
+</div>
+
+<div id="afa-fontos" style="display: none; margin-top: 15px; padding: 15px; background: #f9fafb; border-radius: 8px;">
+
+<div class="data-item">
+<div class="data-label">20 millió Ft felett KÖTELEZŐ</div>
+<div class="data-note">
+Ha a <strong>bevételed eléri vagy meghaladja a 20 millió Ft-ot</strong>, automatikusan ÁFA alannyá válsz.<br>
+A következő hónap első napjától már ÁFA-s számlát kell kiállítanod.
+</div>
+</div>
+
+<div class="data-item">
+<div class="data-label">Önkéntes ÁFA alanyiság</div>
+<div class="data-note">
+Ha 20M Ft alatt vagy, de <strong>érdemes</strong> ÁFA alanynak lenni (sok költség, B2B ügyfelek), akkor <strong>önként is választhatod</strong>.<br>
+Kérelmet kell benyújtani a NAV-hoz.
+</div>
+</div>
+
+<div class="data-item">
+<div class="data-label">Visszalépés alanyi mentességbe</div>
+<div class="data-note">
+Ha önként választottad az ÁFA alanyiságot, <strong>2 év után</strong> léphetsz vissza alanyi mentességbe.<br>
+⚠️ Ha kötelezően váltál (20M Ft felett), akkor nem léphetsz vissza, amíg a bevételed 20M Ft alatt nem marad.
+</div>
+</div>
+
+<div class="data-item">
+<div class="data-label">ÁFA bevallás gyakorisága</div>
+<div class="data-note">
+<strong>Havi bevallás:</strong> Minden hónap 20-áig (a legtöbb vállalkozás)<br>
+<strong>Negyedéves bevallás:</strong> Csak bizonyos feltételek mellett (pl. alacsony forgalom)
+</div>
+</div>
+
+<div class="data-item">
+<div class="data-label">ÁFA-s számla kötelező elemei</div>
+<div class="data-note">
+• Nettó összeg<br>
+• ÁFA kulcs (27%, 18%, 5%)<br>
+• ÁFA összege<br>
+• <strong>Bruttó összeg (fizetendő)</strong><br>
+• "ÁFA alany vagyok" jelzés (ha ÁFA-s vagy)<br>
+• "Alanyi adómentes" jelzés (ha nem vagy ÁFA-s)
+</div>
+</div>
+
+</div>
+
+<!-- PÉLDASZÁMÍTÁS -->
+<div class="data-item" style="cursor: pointer; background: #fef3c7; border-left: 4px solid #f59e0b;" onclick="event.stopPropagation(); toggleSubSection('afa-pelda')">
+<div class="data-label">🧮 Példaszámítás - Melyik éri meg? <span style="float: right;">▼</span></div>
+</div>
+
+<div id="afa-pelda" style="display: none; margin-top: 15px; padding: 15px; background: #f9fafb; border-radius: 8px;">
+
+<div class="data-item">
+<div class="data-label">Példa: Szolgáltatás értékesítés</div>
+<div class="data-note">
+<strong>Helyzet:</strong> Tanácsadó vagy, évi 15 millió Ft bevételed van, kevés költséggel (pl. laptop, internet).
+
+<br><br><strong>🚫 Alanyi ÁFA mentes:</strong><br>
+• Bevétel: 15.000.000 Ft<br>
+• Számlán: 15.000.000 Ft (nincs ÁFA)<br>
+• Költségek: 500.000 Ft (bruttó, ÁFA-val)<br>
+• <strong>ÁFA-t NEM vonhatod le!</strong><br>
+• Egyszerű adminisztráció
+
+<br><br><strong>✅ ÁFA alany:</strong><br>
+• Bevétel (nettó): 15.000.000 Ft<br>
+• Számlán: 19.050.000 Ft (15M + 27% ÁFA)<br>
+• Költségek (nettó): ~394.000 Ft<br>
+• <strong>ÁFA levonás:</strong> ~106.000 Ft (amit visszakapsz)<br>
+• Több adminisztráció (havi bevallás)
+
+<br><br><strong>🎯 Eredmény:</strong><br>
+Ha <strong>magánszemélyeknek</strong> dolgozol → <strong>Alanyi mentes jobb</strong> (olcsóbb árat tudsz kínálni)<br>
+Ha <strong>cégeknek</strong> dolgozol → <strong>ÁFA alany jobb</strong> (nekik mindegy, ők is levonják az ÁFA-t)
+</div>
+</div>
+
+<div class="data-item">
+<div class="data-label">Példa: Kereskedelem (magas költség)</div>
+<div class="data-note">
+<strong>Helyzet:</strong> Webshopot üzemeltetsz, évi 18 millió Ft bevételed van, de 12 millió Ft a beszerzési költséged.
+
+<br><br><strong>🚫 Alanyi ÁFA mentes:</strong><br>
+• Bevétel: 18.000.000 Ft<br>
+• Költségek: 12.000.000 Ft (bruttó, ÁFA-val)<br>
+• <strong>ÁFA-t NEM vonhatod le!</strong> (1.900.000 Ft ÁFA elvész)<br>
+• Profit: 6.000.000 Ft
+
+<br><br><strong>✅ ÁFA alany:</strong><br>
+• Bevétel (nettó): 18.000.000 Ft<br>
+• Költségek (nettó): ~9.450.000 Ft<br>
+• <strong>ÁFA levonás:</strong> ~1.900.000 Ft (amit visszakapsz!)<br>
+• Profit: 8.550.000 Ft
+
+<br><br><strong>🎯 Eredmény:</strong><br>
+<strong>ÁFA alany sokkal jobban megéri!</strong> Majdnem 2 millió Ft-ot nyersz az ÁFA visszaigénléssel.
+</div>
+</div>
+
+</div>
+
+<!-- DÖNTÉSI SEGÍTSÉG -->
+<div style="background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); padding: 20px; border-radius: 12px; margin: 20px 0; color: white;">
+<div style="text-align: center; font-size: 1.2em; font-weight: bold; margin-bottom: 15px;">💡 Döntési segítség</div>
+<div style="font-size: 0.95em; line-height: 1.8;">
+<div style="margin-bottom: 10px;">❓ <strong>Főleg magánszemélyeknek dolgozol?</strong> → Alanyi mentes</div>
+<div style="margin-bottom: 10px;">❓ <strong>Főleg cégeknek dolgozol?</strong> → ÁFA alany</div>
+<div style="margin-bottom: 10px;">❓ <strong>Magas beszerzési költségeid vannak?</strong> → ÁFA alany (levonhatod az ÁFA-t!)</div>
+<div style="margin-bottom: 10px;">❓ <strong>Kevés költséged van?</strong> → Alanyi mentes</div>
+<div>❓ <strong>Bizonytalan vagy?</strong> → Kérdezd meg a könyvelődet! 📞</div>
+</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- ÁFA KULCSOK CSEMPE -->
+<div class="adozas-card" style="margin-bottom: 15px;">
+<h3 onclick="this.parentElement.classList.toggle('active')" style="cursor: pointer;">📊 ÁFA kulcsok 2026-ban <span style="float: right; font-size: 0.8em;">▼</span></h3>
+<div class="adozas-card-content">
+A három ÁFA kulcs (27%, 18%, 5%) és hogy mi tartozik hová.
+</div>
+
+<div class="adozas-details" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #4ade80; margin-bottom: 15px;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">27% - Általános ÁFA kulcs</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+<strong>Minden termék és szolgáltatás, ami nem tartozik a kedvezményes kulcsok alá.</strong><br><br>
+Például: ruházat, elektronika, üzemanyag, legtöbb szolgáltatás, éttermi étkezés (helyben fogyasztás), stb.
+</div>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c; margin-bottom: 15px;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">18% - Középső ÁFA kulcs</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+<strong>Főként tejtermékek és lisztek.</strong><br><br>
+Például: tej, tejtermékek (joghurt, sajt), fehér liszt, kenyérliszt
+</div>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">5% - Kedvezményes ÁFA kulcs</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+<strong>Alapvető élelmiszerek, gyógyszerek, könyvek, újságok.</strong><br><br>
+Például:<br>
+• Hús, hal, tojás, zöldség, gyümölcs<br>
+• Távhő szolgáltatás (lakás fűtés)<br>
+• Internetes előfizetés (lakossági)<br>
+• Emberi gyógyszerek<br>
+• Könyvek, újságok, tankönyvek<br>
+• Vendéglátás (kivéve helyben fogyasztás)
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ÁFA KALKULÁTOR CSEMPE -->
+<div class="adozas-card" style="margin-bottom: 15px;">
+<h3 onclick="this.parentElement.classList.toggle('active')" style="cursor: pointer;">🧮 ÁFA kalkulátor <span style="float: right; font-size: 0.8em;">▼</span></h3>
+<div class="adozas-card-content">
+Bármelyik mezőből számol! Add meg a nettó, ÁFA vagy bruttó összeget.
+</div>
+
+<div class="adozas-details" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+
+<div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+<h4 style="color: #2d3748; margin-bottom: 15px; text-align: center;">ÁFA kalkulátor - Add meg bármelyik értéket!</h4>
+
+<div style="margin-bottom: 20px;">
+<label style="display: block; color: #4a5568; font-weight: 600; margin-bottom: 8px;">ÁFA kulcs:</label>
+<div style="display: flex; gap: 10px;">
+<button id="btn-27" onclick="event.stopPropagation(); selectAFARate(27)" style="flex: 1; padding: 12px; background: #4ade80; color: white; border: none; border-radius: 8px; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+27%
+</button>
+<button id="btn-18" onclick="event.stopPropagation(); selectAFARate(18)" style="flex: 1; padding: 12px; background: #e2e8f0; color: #4a5568; border: none; border-radius: 8px; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+18%
+</button>
+<button id="btn-5" onclick="event.stopPropagation(); selectAFARate(5)" style="flex: 1; padding: 12px; background: #e2e8f0; color: #4a5568; border: none; border-radius: 8px; font-size: 1.1em; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+5%
+</button>
+</div>
+</div>
+
+<div style="margin-bottom: 15px;">
+<label style="display: block; color: #4a5568; font-weight: 600; margin-bottom: 5px;">Nettó összeg (Ft):</label>
+<input type="number" id="netto-calc" oninput="calculateFromNetto()" placeholder="pl. 10000" style="width: 100%; padding: 10px; border: 2px solid #4ade80; border-radius: 8px; font-size: 1em;">
+</div>
+
+<div style="margin-bottom: 15px;">
+<label style="display: block; color: #4a5568; font-weight: 600; margin-bottom: 5px;">ÁFA összege (Ft):</label>
+<input type="number" id="afa-ossz-calc" oninput="calculateFromAFA()" placeholder="pl. 2700" style="width: 100%; padding: 10px; border: 2px solid #fb923c; border-radius: 8px; font-size: 1em;">
+</div>
+
+<div style="margin-bottom: 15px;">
+<label style="display: block; color: #4a5568; font-weight: 600; margin-bottom: 5px;">Bruttó összeg (Ft):</label>
+<input type="number" id="brutto-calc" oninput="calculateFromBrutto()" placeholder="pl. 12700" style="width: 100%; padding: 10px; border: 2px solid #3b82f6; border-radius: 8px; font-size: 1em;">
+</div>
+
+<div style="background: #dcfce7; padding: 15px; border-radius: 8px; border-left: 4px solid #22c55e; margin-top: 20px;">
+<div style="color: #166534; font-size: 0.9em; text-align: center;">
+💡 <strong>Tipp:</strong> Írj be bármelyik mezőbe, a többi automatikusan kiszámolódik!
+</div>
+</div>
+
+</div>
+
+<script>
+let selectedRate = 27;
+
+function selectAFARate(rate) {
+  selectedRate = rate;
+  
+  document.getElementById('btn-27').style.background = rate === 27 ? '#4ade80' : '#e2e8f0';
+  document.getElementById('btn-27').style.color = rate === 27 ? 'white' : '#4a5568';
+  document.getElementById('btn-18').style.background = rate === 18 ? '#4ade80' : '#e2e8f0';
+  document.getElementById('btn-18').style.color = rate === 18 ? 'white' : '#4a5568';
+  document.getElementById('btn-5').style.background = rate === 5 ? '#4ade80' : '#e2e8f0';
+  document.getElementById('btn-5').style.color = rate === 5 ? 'white' : '#4a5568';
+  
+  const netto = document.getElementById('netto-calc').value;
+  const afa = document.getElementById('afa-ossz-calc').value;
+  const brutto = document.getElementById('brutto-calc').value;
+  
+  if (netto) calculateFromNetto();
+  else if (afa) calculateFromAFA();
+  else if (brutto) calculateFromBrutto();
+}
+
+function calculateFromNetto() {
+  const netto = parseFloat(document.getElementById('netto-calc').value);
+  
+  if (isNaN(netto) || netto < 0) {
+    document.getElementById('afa-ossz-calc').value = '';
+    document.getElementById('brutto-calc').value = '';
+    return;
+  }
+  
+  const afa = Math.round(netto * (selectedRate / 100));
+  const brutto = netto + afa;
+  
+  document.getElementById('afa-ossz-calc').value = afa;
+  document.getElementById('brutto-calc').value = brutto;
+}
+
+function calculateFromAFA() {
+  const afa = parseFloat(document.getElementById('afa-ossz-calc').value);
+  
+  if (isNaN(afa) || afa < 0) {
+    document.getElementById('netto-calc').value = '';
+    document.getElementById('brutto-calc').value = '';
+    return;
+  }
+  
+  const netto = Math.round(afa / (selectedRate / 100));
+  const brutto = netto + afa;
+  
+  document.getElementById('netto-calc').value = netto;
+  document.getElementById('brutto-calc').value = brutto;
+}
+
+function calculateFromBrutto() {
+  const brutto = parseFloat(document.getElementById('brutto-calc').value);
+  
+  if (isNaN(brutto) || brutto < 0) {
+    document.getElementById('netto-calc').value = '';
+    document.getElementById('afa-ossz-calc').value = '';
+    return;
+  }
+  
+  const netto = Math.round(brutto / (1 + selectedRate / 100));
+  const afa = brutto - netto;
+  
+  document.getElementById('netto-calc').value = netto;
+  document.getElementById('afa-ossz-calc').value = afa;
+}
+</script>
+
+</div>
+</div>
+
+<!-- LE NEM VONHATÓ ÁFA-K CSEMPE -->
+<div class="adozas-card" style="margin-bottom: 15px;">
+<h3 onclick="this.parentElement.classList.toggle('active')" style="cursor: pointer;">⛔ Le nem vonható ÁFA-k <span style="float: right; font-size: 0.8em;">▼</span></h3>
+<div class="adozas-card-content">
+Személygépkocsi, üzemanyag, vendéglátás, ajándék... Mikor NEM vonhatod le az ÁFA-t?
+</div>
+
+<div class="adozas-details" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #ef4444; margin-bottom: 15px;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">🚗 Személygépkocsi beszerzés és üzemeltetés</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+❌ <strong>Általános szabály: NEM vonható le</strong><br><br>
+<strong>Kivétel (levonható):</strong><br>
+• Taxi<br>
+• Autókölcsönzés (bérleti jogviszony)<br>
+• Autókereskedés (viszonteladás céljából)<br>
+• Gépjárműjavítás (alkatrészként)<br>
+• Autósiskola oktató járművei
+</div>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #ef4444; margin-bottom: 15px;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">⛽ Üzemanyag (személygépkocsihoz)</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+❌ <strong>Üzemanyag személygépkocsihoz: NEM vonható le</strong><br>
+✅ <strong>Üzemanyag tehergépkocsihoz, autóbuszhoz: LEVONHATÓ</strong><br><br>
+⚠️ <strong>Fontos:</strong> Ha a személygépkocsi taxiként üzemel → üzemanyag ÁFA levonható!
+</div>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #ef4444; margin-bottom: 15px;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">🍽️ Vendéglátás, szórakoztatás</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+❌ <strong>NEM vonható le:</strong><br>
+• Éttermi számlák (üzleti ebéd, vacsorák)<br>
+• Munkahelyi rendezvények (céges buli, team building)<br>
+• Szórakoztatás (mozi, színház, sport)<br><br>
+✅ <strong>Kivétel (levonható):</strong><br>
+• Reprezentációs rendezvények (ügyfélfogadás)<br>
+• Munkahelyi étkeztetés (személyi jellegű kifizetés részét képezi)
+</div>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #ef4444; margin-bottom: 15px;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">🎁 Ajándék, reklámajándék</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+❌ <strong>NEM vonható le:</strong> Ajándékok (pl. ügyfélajándék karácsonykor)<br><br>
+✅ <strong>Kivétel (levonható reklámajándék):</strong><br>
+• Egyedi értéke max. 10.000 Ft (bruttó)<br>
+• Cégnév, logó, reklámszöveg rajta van<br>
+• Nem alkohol, dohányáru<br><br>
+<strong>Példa:</strong> Céges tollak (500 Ft/db) → ÁFA levonható
+</div>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #ef4444; margin-bottom: 15px;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">🏠 Ingatlan magáncélú használat</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+❌ <strong>NEM vonható le:</strong> Ha az ingatlant (vagy annak egy részét) magáncélra használod<br><br>
+✅ <strong>Levonható:</strong> Csak az üzleti célra használt rész után (arányosítás!)
+</div>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #22c55e;">
+<div style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">💡 Vegyes használat - Arányosítás</div>
+<div style="color: #4a5568; font-size: 0.9em;">
+Ha valami <strong>részben üzleti, részben magáncélú</strong> (pl. home office, telefon), akkor <strong>arányosítani kell</strong>:<br><br>
+<strong>Példa:</strong><br>
+• Lakás 100 m², ebből 20 m² home office (20%)<br>
+• Telefon: 70% üzleti, 30% magán<br>
+• ÁFA csak az <strong>üzleti % után</strong> vonható le!
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+<!-- ÁFA SZEKCIÓ VÉGE -->
+
+<!-- EGYÉNI VÁLLALKOZÓ SZEKCIÓ -->
+<div id="ev-section" class="hidden">
+<button class="back-button" onclick="showSection('main')">← Vissza a főoldalra</button>
+<h2 style="text-align: center; color: #2d3748; font-size: 2em; margin-bottom: 30px;">👤 Egyéni Vállalkozó - Válassz adózási formát</h2>
+
+<div class="adozas-grid">
+<!-- KATA -->
+<div class="adozas-card" onclick="this.classList.toggle('active')">
+<h3>💼 KATA <span style="float: right; font-size: 0.8em;">▼</span></h3>
+<div class="adozas-card-content">
+<strong>50.000 Ft/hó fix</strong><br>
+Csak magánszemélyeknek dolgozol? Egyszerű adminisztráció, 18M Ft bevételig.
+</div>
+
+<div class="adozas-details" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+<!-- KATA LÉNYEG BOX -->
+<div class="lenyeg-box">
+<h4>👤 KATA - Röviden</h4>
+<div class="lenyeg-content">
+<div style="margin-bottom: 12px;">
+<strong>Mi ez?</strong><br>
+Egyszerűsített adózás egyéni vállalkozóknak, aki csak magánszemélyeknek dolgozik.
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Mennyit fizetsz?</strong><br>
+📌 <strong>50.000 Ft/hó fix összeg</strong> (ez tartalmazza az összes adót)
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Meddig jó?</strong><br>
+✅ <strong>18 millió Ft bevételig/év</strong> → csak a havi 50.000 Ft<br>
+⚠️ <strong>18 millió Ft felett</strong> → a különbözet után 40% adó
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Kiknek éri meg?</strong><br>
+• Alacsony bevételű egyéni vállalkozók<br>
+• Főfoglalkozásúak (mellékállásban NEM lehet!)<br>
+• Akik csak magánszemélyeknek számláznak (NEM cégeknek!)
+</div>
+<div>
+<strong>Fontos:</strong><br>
+❌ NEM számlázhat cégeknek<br>
+❌ NEM lehet mellékállás<br>
+✅ ÁFA alanyi mentesség: 20M Ft-ig
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- ÁTALÁNYADÓ -->
+<div class="adozas-card" onclick="this.classList.toggle('active')">
+<h3>📊 Átalányadó <span style="float: right; font-size: 0.8em;">▼</span></h3>
+<div class="adozas-card-content">
+<strong>45%-90% költséghányad</strong><br>
+Nincs költségnyilvántartás! 38M Ft bevételig, kevés költséggel.
+</div>
+
+<div class="adozas-details" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+<!-- ÁTALÁNYADÓ LÉNYEG BOX -->
+<div class="lenyeg-box">
+<h4>📊 Átalányadózás - Röviden</h4>
+<div class="lenyeg-content">
+<div style="margin-bottom: 12px;">
+<strong>Mi ez?</strong><br>
+Egyszerűsített adózás egyéni vállalkozóknak, ahol NEM kell költségeket nyilvántartani – a bevételedből automatikusan levonnak költséghányadot.
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Mennyit fizetsz?</strong><br>
+A bevételed <strong>45%-a, 80%-a vagy 90%-a</strong> automatikusan költség (tevékenységtől függ).<br>
+A maradék jövedelem után fizetsz <strong>46,5% adót</strong> (SZJA + TB + szocho).
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Példa (45%-os költséghányad):</strong><br>
+• Bevétel: 1.000.000 Ft<br>
+• Költség (45%): 450.000 Ft<br>
+• Jövedelem (55%): 550.000 Ft<br>
+• Adó (46,5%): ~255.000 Ft
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Meddig jó?</strong><br>
+✅ <strong>38.736.000 Ft bevételig/év</strong><br>
+✅ Van SZJA-mentes határ is (tevékenységtől függ)
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Kiknek éri meg?</strong><br>
+• Akiknek kevés költségük van (pl. tanácsadás, szolgáltatás)<br>
+• Nem akarnak sok papírmunkát (nincs költségnyilvántartás!)<br>
+• Főfoglalkozású vagy mellékállású EV-k
+</div>
+<div>
+<strong>Fontos:</strong><br>
+✅ <strong>2026-tól: 45% a költséghányad</strong> (korábban 40%)<br>
+✅ ÁFA alanyi mentesség: 20M Ft-ig<br>
+✅ Családi kedvezmények használhatók (CSED, első házasok, stb.)<br>
+⚠️ Főfoglalkozású esetén: <strong>havi járulékminimum</strong> (101.682 Ft vagy 117.558 Ft)
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- VSZJA -->
+<div class="adozas-card" onclick="this.classList.toggle('active')">
+<h3>💼 VSZJA <span style="float: right; font-size: 0.8em;">▼</span></h3>
+<div class="adozas-card-content">
+<strong>Bevétel - Költség</strong><br>
+Minden költséget elszámolsz. Nincs bevételi korlát, adóoptimalizálás!
+</div>
+
+<div class="adozas-details" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+<!-- VSZJA LÉNYEG BOX -->
+<div class="lenyeg-box">
+<h4>💼 VSZJA (Vállalkozói SZJA) - Röviden</h4>
+<div class="lenyeg-content">
+<div style="margin-bottom: 12px;">
+<strong>Mi ez?</strong><br>
+"Normál" adózás egyéni vállalkozóknak, ahol MINDEN költséget nyilvántartasz és elszámolsz. A bevétel mínusz költség után fizetsz adót.
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Mennyit fizetsz?</strong><br>
+A tényleges profitod (bevétel - költség) után <strong>46,5% adó</strong> (SZJA + TB + szocho).
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Példa:</strong><br>
+• Bevétel: 5.000.000 Ft<br>
+• Költségek: 3.000.000 Ft<br>
+• Profit (adóalap): 2.000.000 Ft<br>
+• Adó (46,5%): ~930.000 Ft
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Meddig jó?</strong><br>
+✅ <strong>Nincs bevételi korlát!</strong> Akármennyit kereshetsz.
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Kiknek éri meg?</strong><br>
+• Akiknek MAGAS költségeik vannak (anyagok, beszerzés, alvállalkozók)<br>
+• Profitorientált vállalkozók, akik mindent optimalizálnak<br>
+• Nagyobb bevételű EV-k
+</div>
+<div>
+<strong>Fontos:</strong><br>
+✅ ÁFA alanyi mentesség: 20M Ft-ig<br>
+✅ Családi kedvezmények használhatók<br>
+⚠️ <strong>Pontos költségnyilvántartás kötelező!</strong> (számlák, bizonylatok)<br>
+⚠️ Főfoglalkozású esetén: <strong>havi járulékminimum</strong> (101.682 Ft vagy 117.558 Ft)<br>
+⚠️ Komplexebb könyvelés (de nagyobb adóoptimalizálás!)
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- GAZDASÁGI TÁRSASÁG SZEKCIÓ -->
+<div id="tarsasag-section" class="hidden">
+<button class="back-button" onclick="showSection('main')">← Vissza a főoldalra</button>
+<h2 style="text-align: center; color: #2d3748; font-size: 2em; margin-bottom: 30px;">🏢 Gazdasági Társaság - Válassz adózási formát</h2>
+
+<div class="adozas-grid">
+<!-- TAO -->
+<div class="adozas-card" onclick="this.classList.toggle('active')">
+<h3>🏛️ TAO <span style="float: right; font-size: 0.8em;">▼</span></h3>
+<div class="adozas-card-content">
+<strong>9% társasági adó</strong><br>
+Általános társasági adózás Kft, Bt, Rt részére.
+</div>
+
+<div class="adozas-details" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+<!-- TAO LÉNYEG BOX -->
+<div class="lenyeg-box">
+<h4>🏛️ TAO (Társasági Adó) - Röviden</h4>
+<div class="lenyeg-content">
+<div style="margin-bottom: 12px;">
+<strong>Mi ez?</strong><br>
+Az általános adózási forma társaságoknak (Kft, Bt, Rt). A társaság profitja után fizetsz adót.
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Mennyit fizetsz?</strong><br>
+Az adózás előtti eredmény (bevétel - költségek) után <strong>9% társasági adó</strong>.
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Példa:</strong><br>
+• Adózás előtti eredmény: 10.000.000 Ft<br>
+• TAO (9%): 900.000 Ft<br>
+• Adózás utáni eredmény: 9.100.000 Ft<br>
+• Osztalék kifizetésekor: további 15% SZJA (~1.365.000 Ft)
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Kiknek kell?</strong><br>
+• Kft, Bt, nyilvánosan nem forgalmazott Rt<br>
+• Minden társaság, amely nem választ KIVA-t
+</div>
+<div>
+<strong>Fontos:</strong><br>
+✅ Osztalék után 15% SZJA (de vannak kedvezmények!)<br>
+✅ Előlegfizetés negyedévente<br>
+⚠️ IV. negyedévi előleg: <strong>december 20.</strong> (új szabály 2026-tól!)
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- KIVA -->
+<div class="adozas-card" onclick="this.classList.toggle('active')">
+<h3>🏢 KIVA <span style="float: right; font-size: 0.8em;">▼</span></h3>
+<div class="adozas-card-content">
+<strong>10% kisvállalati adó</strong><br>
+Kisvállalkozásoknak egyszerűbb adózás, könnyebb osztalék.
+</div>
+
+<div class="adozas-details" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+<!-- KIVA LÉNYEG BOX -->
+<div class="lenyeg-box">
+<h4>🏢 KIVA (Kisvállalati Adó) - Röviden</h4>
+<div class="lenyeg-content">
+<div style="margin-bottom: 12px;">
+<strong>Mi ez?</strong><br>
+Egyszerűsített adózás kisvállalkozásoknak. Kiváltja a TAO-t (9%) és osztalék után a szocho-t (13%).
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Mennyit fizetsz?</strong><br>
+A KIVA-alap (árbevétel + költségek egy része) után <strong>10% KIVA</strong>.<br>
+<strong>ÚJ 2026-tól:</strong> Kivét után 10% (nincs 112,5%-os szorzó!).
+</div>
+<div style="margin-bottom: 12px;">
+<strong>Kiknek éri meg?</strong><br>
+• Kisvállalkozások (max 100 fő, 6 Mrd Ft árbevétel)<br>
+• Akik rendszeresen osztalékot vesznek ki<br>
+• Egyszerűbb adminisztrációt szeretnének
+</div>
+<div>
+<strong>Fontos:</strong><br>
+✅ Osztalék: csak 10% KIVA, nincs további 15% SZJA!<br>
+✅ Egyszerűbb könyvelés<br>
+⚠️ Nem mindenki választhatja (feltételek!)<br>
+⚠️ KIVA-ból kiesés: számlakibocsátás elmulasztása, be nem jelentett munkavállaló
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ELVÁLASZTÓ -->
+<div class="separator">
+<h2>📚 Általános információk - Mindenkinek hasznos</h2>
+</div>
+
+<!-- SZÁMLÁZÁSI TUDNIVALÓK KÁRTYA -->
+<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
+<h2><span>🧾</span> Számlázási Tudnivalók</h2>
+<div class="category-content">
+<p style="color: #718096; font-style: italic;">A teljes Számlázási Tudnivalók szekció tartalma (amit korábban elkészítettünk) itt lesz...</p>
+</div>
+</div>
+
+<!-- MINIMÁLBÉR KÁRTYA -->
+<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
+<h2><span>💵</span> Minimálbér & Garantált bérminimum</h2>
+<div class="category-content">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #4ade80;">
+<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Minimálbér (havi)</div>
+<div style="color: #16a34a; font-size: 1.5em; font-weight: bold;">322 800 Ft</div>
+<div style="color: #718096; font-size: 0.85em; margin-top: 5px;">Napi: 14 850 Ft | Órabér: 1 856 Ft</div>
+</div>
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #4ade80;">
+<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Garantált bérmin. (havi)</div>
+<div style="color: #16a34a; font-size: 1.5em; font-weight: bold;">373 200 Ft</div>
+<div style="color: #718096; font-size: 0.85em; margin-top: 5px;">Napi: 17 160 Ft | Órabér: 2 145 Ft</div>
+</div>
+</div>
+<p style="color: #4a5568; font-size: 0.9em;">
+<strong>Minimálbér:</strong> Szakképzettséget nem igénylő munkakörben<br>
+<strong>Garantált bérminimum:</strong> Legalább középfokú végzettséget igénylő munkakörben
+</p>
+</div>
+</div>
+
+<!-- JÁRULÉKOK KÁRTYA -->
+<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
+<h2><span>⚖️</span> Járulékok & Közteher</h2>
+<div class="category-content">
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Munkavállalói levonások:</strong></p>
+<ul style="color: #4a5568; padding-left: 20px; line-height: 1.8;">
+<li><strong>SZJA:</strong> 15%</li>
+<li><strong>TB-járulék:</strong> 18,5%</li>
+<li><strong>Összes levonás:</strong> 33,5%</li>
+</ul>
+<p style="color: #4a5568; margin: 15px 0 10px 0;"><strong>Munkáltatói adók:</strong></p>
+<ul style="color: #4a5568; padding-left: 20px; line-height: 1.8;">
+<li><strong>TAO cég (szocho):</strong> 13%</li>
+<li><strong>KIVA cég:</strong> 10%</li>
+</ul>
+</div>
+
+<!-- BÉRKALKULATOR -->
+<div onclick="event.stopPropagation()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 18px; border-radius: 10px; margin: 15px 0; border: 3px solid #047857;">
+<div style="color: white; font-weight: bold; font-size: 1.05em; margin-bottom: 4px;">🧮 Bérkalkulator</div>
+<div style="color: rgba(255,255,255,0.8); font-size: 0.82em; margin-bottom: 14px;">Számolj bruttó vagy nettó bér alapján</div>
+<!-- Inputs -->
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<!-- Számítási mód toggle -->
+<div style="display: flex; gap: 8px; margin-bottom: 8px;">
+<button id="bk-mode-brutto" onclick="bérkalkSetMode('brutto')"
+style="flex: 1; padding: 7px; border: 2px solid white; border-radius: 6px; background: white; color: #059669; font-weight: bold; font-size: 0.88em; cursor: pointer;">
+Bruttó → Nettó
+</button>
+<button id="bk-mode-netto" onclick="bérkalkSetMode('netto')"
+style="flex: 1; padding: 7px; border: 2px solid rgba(255,255,255,0.4); border-radius: 6px; background: transparent; color: white; font-weight: bold; font-size: 0.88em; cursor: pointer;">
+Nettó → Bruttó
+</button>
+</div>
+<!-- Óraszám és minimálbér sor -->
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
+<div style="flex: 1; min-width: 130px;">
+<label style="color: rgba(255,255,255,0.85); font-size: 0.8em;">Heti óraszám</label>
+<input type="number" id="bk-ora" value="40" min="1" max="40" step="1"
+style="width: 100%; padding: 8px 10px; border: none; border-radius: 6px; font-size: 1em; margin-top: 3px;"
+oninput="bérkalkResetBruttó()">
+</div>
+<div style="flex: 1; min-width: 160px;">
+<label style="color: rgba(255,255,255,0.85); font-size: 0.8em;">Arányos minimálbér</label>
+<div id="bk-arányos-minbér" style="background: rgba(255,255,255,0.15); color: white; padding: 8px 10px; border-radius: 6px; font-size: 0.95em; margin-top: 3px; font-weight: bold;"></div>
+</div>
+</div>
+<!-- Bruttó bér input -->
+<div id="bk-brutto-group">
+<label style="color: rgba(255,255,255,0.85); font-size: 0.8em;">Bruttó bér (Ft/hó)</label>
+<input type="number" id="bk-brutto" value="322800" min="0" step="100"
+style="width: 100%; padding: 8px 10px; border: none; border-radius: 6px; font-size: 1.1em; margin-top: 3px; font-weight: bold;"
+oninput="bérkalkSzámol()">
+</div>
+<!-- Nettó bér input -->
+<div id="bk-netto-group" style="display: none;">
+<label style="color: rgba(255,255,255,0.85); font-size: 0.8em;">Nettó bér (Ft/hó)</label>
+<input type="number" id="bk-netto-input" value="214767" min="0" step="100"
+style="width: 100%; padding: 8px 10px; border: none; border-radius: 6px; font-size: 1.1em; margin-top: 3px; font-weight: bold;"
+oninput="bérkalkSzámolFromNettó()">
+</div>
+<!-- TAO / KIVA toggle -->
+<div style="display: flex; gap: 8px; margin-top: 2px;">
+<button id="bk-btn-tao" onclick="bérkalkSetTárs('tao')"
+style="flex: 1; padding: 7px; border: 2px solid white; border-radius: 6px; background: white; color: #059669; font-weight: bold; font-size: 0.88em; cursor: pointer;">
+TAO cég → 13% szocho
+</button>
+<button id="bk-btn-kiva" onclick="bérkalkSetTárs('kiva')"
+style="flex: 1; padding: 7px; border: 2px solid rgba(255,255,255,0.4); border-radius: 6px; background: transparent; color: white; font-weight: bold; font-size: 0.88em; cursor: pointer;">
+KIVA cég → 10% KIVA
+</button>
+</div>
+</div>
+<!-- Eredmény -->
+<div id="bk-eredmeny" style="margin-top: 16px; display: flex; flex-direction: column; gap: 6px;">
+<!-- Bruttó bér (nettó módban látható) -->
+<div id="bk-brutto-display" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-radius: 8px; padding: 12px; text-align: center; display: none; box-shadow: 0 2px 8px rgba(59,130,246,0.3);">
+<div style="color: rgba(255,255,255,0.85); font-size: 0.78em; margin-bottom: 2px;">💼 BRUTTÓ BÉR</div>
+<div id="bk-brutto-value" style="color: white; font-size: 1.6em; font-weight: bold;"></div>
+</div>
+<!-- Munkavállalói levonások -->
+<div style="background: rgba(255,255,255,0.12); border-radius: 8px; padding: 12px;">
+<div style="color: rgba(255,255,255,0.7); font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">👤 Munkavállalói levonások</div>
+<div style="display: flex; justify-content: space-between; color: white; font-size: 0.9em; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+<span>SZJA (15%)</span><span id="bk-szja"></span>
+</div>
+<div style="display: flex; justify-content: space-between; color: white; font-size: 0.9em; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+<span>TB járulék (18,5%)</span><span id="bk-tb"></span>
+</div>
+<div style="display: flex; justify-content: space-between; color: white; font-size: 0.88em; padding: 3px 0; opacity: 0.7;">
+<span>Összes levonás</span><span id="bk-összes-levonás"></span>
+</div>
+</div>
+<!-- Nettó bér -->
+<div style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(34,197,94,0.3);">
+<div style="color: rgba(255,255,255,0.85); font-size: 0.78em; margin-bottom: 2px;">💵 NETTÓ BÉR</div>
+<div id="bk-netto" style="color: white; font-size: 1.6em; font-weight: bold;"></div>
+</div>
+<!-- Munkáltatói -->
+<div style="background: rgba(255,255,255,0.12); border-radius: 8px; padding: 12px;">
+<div style="color: rgba(255,255,255,0.7); font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">🏢 Munkáltatót terhelő</div>
+<div style="display: flex; justify-content: space-between; color: white; font-size: 0.9em; padding: 3px 0;">
+<span id="bk-munkáltatói-label"></span><span id="bk-munkáltatói"></span>
+</div>
+</div>
+<!-- NAV felé összesen -->
+<div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(245,158,11,0.3);">
+<div style="color: rgba(255,255,255,0.85); font-size: 0.78em; margin-bottom: 2px;">🏛️ NAV FELÉ ÖSSZESEN</div>
+<div id="bk-nav" style="color: white; font-size: 1.35em; font-weight: bold;"></div>
+<div style="color: rgba(255,255,255,0.7); font-size: 0.75em; margin-top: 2px;">(SZJA + TB + munkáltatói)</div>
+</div>
+<!-- Összes költség a munkáltatónak -->
+<div style="background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; text-align: center;">
+<div style="color: rgba(255,255,255,0.7); font-size: 0.78em;">📊 Összes munkáltatói költség (bruttó + munkáltatói adó)</div>
+<div id="bk-összes-ktg" style="color: white; font-size: 1.15em; font-weight: bold; margin-top: 2px;"></div>
+</div>
+</div>
+</div>
+<!-- BÉRKALKULATOR VÉGE -->
+
+<!-- OSZTALÉK KALKULATOR -->
+<div onclick="event.stopPropagation()" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); padding: 18px; border-radius: 10px; margin: 15px 0; border: 3px solid #6d28d9;">
+<div style="color: white; font-weight: bold; font-size: 1.05em; margin-bottom: 4px;">💰 Osztalék kalkulátor</div>
+<div style="color: rgba(255,255,255,0.8); font-size: 0.82em; margin-bottom: 14px;">Számolj bruttó vagy nettó osztalék alapján</div>
+<!-- Inputs -->
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<!-- Számítási mód toggle -->
+<div style="display: flex; gap: 8px; margin-bottom: 8px;">
+<button id="osztak-mode-brutto" onclick="osztakSetMode('brutto')"
+style="flex: 1; padding: 7px; border: 2px solid white; border-radius: 6px; background: white; color: #7c3aed; font-weight: bold; font-size: 0.88em; cursor: pointer;">
+Bruttó → Nettó
+</button>
+<button id="osztak-mode-netto" onclick="osztakSetMode('netto')"
+style="flex: 1; padding: 7px; border: 2px solid rgba(255,255,255,0.4); border-radius: 6px; background: transparent; color: white; font-weight: bold; font-size: 0.88em; cursor: pointer;">
+Nettó → Bruttó
+</button>
+</div>
+<!-- Bruttó osztalék input -->
+<div id="osztak-brutto-group">
+<label style="color: rgba(255,255,255,0.85); font-size: 0.8em;">Bruttó osztalék (Ft)</label>
+<input type="number" id="osztak-brutto" value="1000000" min="0" step="1000"
+style="width: 100%; padding: 8px 10px; border: none; border-radius: 6px; font-size: 1.1em; margin-top: 3px; font-weight: bold;"
+oninput="osztakSzámol()">
+</div>
+<!-- Nettó osztalék input -->
+<div id="osztak-netto-group" style="display: none;">
+<label style="color: rgba(255,255,255,0.85); font-size: 0.8em;">Nettó osztalék (Ft)</label>
+<input type="number" id="osztak-netto-input" value="720000" min="0" step="1000"
+style="width: 100%; padding: 8px 10px; border: none; border-radius: 6px; font-size: 1.1em; margin-top: 3px; font-weight: bold;"
+oninput="osztakSzámolFromNettó()">
+</div>
+<!-- Szocho van/nincs toggle -->
+<div style="display: flex; gap: 8px; margin-top: 2px;">
+<button id="osztak-btn-szochoval" onclick="osztakSetSzocho(true)"
+style="flex: 1; padding: 7px; border: 2px solid white; border-radius: 6px; background: white; color: #7c3aed; font-weight: bold; font-size: 0.88em; cursor: pointer;">
+Szocho van (13%)
+</button>
+<button id="osztak-btn-szochonelkül" onclick="osztakSetSzocho(false)"
+style="flex: 1; padding: 7px; border: 2px solid rgba(255,255,255,0.4); border-radius: 6px; background: transparent; color: white; font-weight: bold; font-size: 0.88em; cursor: pointer;">
+Csak SZJA (15%)
+</button>
+</div>
+</div>
+<!-- Eredmény -->
+<div id="osztak-eredmeny" style="margin-top: 16px; display: flex; flex-direction: column; gap: 6px;">
+<!-- Bruttó osztalék (nettó módban látható) -->
+<div id="osztak-brutto-display" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border-radius: 8px; padding: 12px; text-align: center; display: none; box-shadow: 0 2px 8px rgba(59,130,246,0.3);">
+<div style="color: rgba(255,255,255,0.85); font-size: 0.78em; margin-bottom: 2px;">💼 BRUTTÓ OSZTALÉK</div>
+<div id="osztak-brutto-value" style="color: white; font-size: 1.6em; font-weight: bold;"></div>
+</div>
+<!-- Levonások -->
+<div style="background: rgba(255,255,255,0.12); border-radius: 8px; padding: 12px;">
+<div style="color: rgba(255,255,255,0.7); font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">📋 Levonások</div>
+<div style="display: flex; justify-content: space-between; color: white; font-size: 0.9em; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+<span>SZJA (15%)</span><span id="osztak-szja"></span>
+</div>
+<div id="osztak-szocho-row" style="display: flex; justify-content: space-between; color: white; font-size: 0.9em; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+<span>Szocho (13%)</span><span id="osztak-szocho"></span>
+</div>
+<div style="display: flex; justify-content: space-between; color: white; font-size: 0.88em; padding: 3px 0; opacity: 0.7;">
+<span>Összes levonás</span><span id="osztak-összes-levonás"></span>
+</div>
+</div>
+<!-- Nettó osztalék -->
+<div style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(34,197,94,0.3);">
+<div style="color: rgba(255,255,255,0.85); font-size: 0.78em; margin-bottom: 2px;">💵 NETTÓ OSZTALÉK</div>
+<div id="osztak-netto" style="color: white; font-size: 1.6em; font-weight: bold;"></div>
+</div>
+</div>
+</div>
+<!-- OSZTALÉK KALKULATOR VÉGE -->
+
+</div>
+</div>
+
+<!-- SZÉP KÁRTYA -->
+<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
+<h2><span>🎫</span> SZÉP Kártya</h2>
+<div class="category-content">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
+<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Rekreációs keretösszeg</div>
+<div style="color: #ea580c; font-size: 1.4em; font-weight: bold;">450 000 Ft/év</div>
+<div style="color: #718096; font-size: 0.85em; margin-top: 5px;">Időarányosítani!</div>
+</div>
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
+<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Aktív Magyarok alszámla</div>
+<div style="color: #ea580c; font-size: 1.4em; font-weight: bold;">60 000 Ft/félév</div>
+</div>
+</div>
+<p style="color: #4a5568; font-size: 0.9em; margin-top: 15px;">
+<strong>Adó mértéke:</strong><br>
+• TAO cég: 1,18 × (15% SZJA + 13% szocho) = 33,04%<br>
+• KIVA cég: 1,18 × 15% SZJA + 10% KIVA = 27,70%
+</p>
+</div>
+</div>
+
+<!-- EFO KÁRTYA -->
+<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
+<h2><span>👷</span> Egyszerűsített foglalkoztatás (EFO)</h2>
+<div class="category-content">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Alapszabályok 2026-ban:</strong></p>
+<ul style="color: #4a5568; padding-left: 20px; line-height: 1.8;">
+<li>Évente <strong>120 napot</strong> dolgozhatnak</li>
+<li>Max. 5 egymást követő naptári napig</li>
+<li>Egy hónapon belül max. 15 napig ugyanazon munkáltatónál</li>
+<li><strong>ÚJ 2026:</strong> Munkavállalónként kell figyelni (nem munkáltatónként!)</li>
+</ul>
+<div style="margin-top: 15px;">
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c; margin-bottom: 10px;">
+<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Minimális órabér (szakképzettség NEM kell)</div>
+<div style="color: #ea580c; font-size: 1.3em; font-weight: bold;">1 578 Ft/óra</div>
+</div>
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
+<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Minimális órabér (szakképzettség igényel)</div>
+<div style="color: #ea580c; font-size: 1.3em; font-weight: bold;">1 866 Ft/óra</div>
+</div>
+</div>
+<p style="color: #718096; font-style: italic; margin-top: 15px; font-size: 0.9em;">+ További EFO részletek (közteher, napi bérek, stb.)...</p>
+</div>
+</div>
+
+<!-- CÉGAUTÓADÓ KÁRTYA -->
+<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
+<h2><span>🚗</span> Cégautóadó</h2>
+<div class="category-content">
+
+<h3 style="color: #2d3748; margin-bottom: 15px;">Éves cégautóadó mértéke 2026-ban</h3>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Teljesítmény (kW)</th>
+<th>"0"-"4" környezetvédelmi</th>
+<th>"5", "14-15" környezetvédelmi</th>
+<th>"6"-"10" környezetvédelmi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-50</td>
+<td>38 500 Ft</td>
+<td>20 000 Ft</td>
+<td>17 500 Ft</td>
+</tr>
+<tr>
+<td>51-90</td>
+<td>51 000 Ft</td>
+<td>25 000 Ft</td>
+<td>20 000 Ft</td>
+</tr>
+<tr>
+<td>91-120</td>
+<td>76 000 Ft</td>
+<td>51 000 Ft</td>
+<td>25 000 Ft</td>
+</tr>
+<tr>
+<td>120 felett</td>
+<td>101 000 Ft</td>
+<td>76 000 Ft</td>
+<td>51 000 Ft</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: #f0f9ff; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #3b82f6;">
+<p style="color: #1e40af; font-size: 0.9em; margin: 0;">
+<strong>💡 Fontos:</strong> A cégautóadót a magánszemély magáncélú használata esetén kell megfizetni. 
+Az adót <strong>éves összegben</strong> kell bevallani és megfizetni.
+</p>
+</div>
+
+</div>
+</div>
+
+<!-- HIPA KÁRTYA - PLACEHOLDER -->
+<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
+<h2><span>🏠</span> HIPA (Helyi iparűzési adó)</h2>
+<div class="category-content">
+<p style="color: #718096; font-style: italic;">HIPA számítások és részletek a régi verzióból...</p>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background: white; padding: 20px; text-align: center; margin-top: 40px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); border: 2px solid #e2e8f0;">
+<p style="color: #4a5568; font-size: 0.9em; margin: 0;">Készítette: <strong style="color: #16a34a;">Váróci Ágnes</strong></p>
+<p style="color: #718096; font-size: 0.8em; margin: 5px 0 0 0;">SukorADÓ Könyvelőiroda | 2026</p>
+</footer>
+
+</div>
+<!-- CONTAINER VÉGE --><script>
+// SZEKCIÓ VÁLTÁS
+function showSection(section) {
+  // Minden szekció elrejtése
+  document.getElementById('decision-section').classList.add('hidden');
+  document.getElementById('afa-section').classList.add('hidden');
+  document.getElementById('ev-section').classList.add('hidden');
+  document.getElementById('tarsasag-section').classList.add('hidden');
+  
+  // Kiválasztott szekció megjelenítése
+  if (section === 'main') {
+    document.getElementById('decision-section').classList.remove('hidden');
+  } else if (section === 'afa') {
+    document.getElementById('afa-section').classList.remove('hidden');
+  } else if (section === 'ev') {
+    document.getElementById('ev-section').classList.remove('hidden');
+  } else if (section === 'tarsasag') {
+    document.getElementById('tarsasag-section').classList.remove('hidden');
+  }
+  
+  // Görgetés felülre
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// KATEGÓRIA TOGGLE (Alap, Munkaügyi)
+function toggleCategory(element) {
+  element.classList.toggle('active');
+}
+
+// AL-SZEKCIÓ TOGGLE (ÁFA-n belüli collapsible-ek)
+function toggleSubSection(id) {
+  const section = document.getElementById(id);
+  if (section) {
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+  }
+}
+
+// BÉRKALKULATOR JAVASCRIPT
+let bkMode = 'brutto'; // 'brutto' vagy 'netto'
+let bkTárs = 'tao'; // 'tao' vagy 'kiva'
+
+function bérkalkSetMode(mode) {
+bkMode = mode;
+document.getElementById('bk-mode-brutto').style.background = (mode === 'brutto') ? 'white' : 'transparent';
+document.getElementById('bk-mode-brutto').style.color = (mode === 'brutto') ? '#059669' : 'white';
+document.getElementById('bk-mode-brutto').style.borderColor = (mode === 'brutto') ? 'white' : 'rgba(255,255,255,0.4)';
+document.getElementById('bk-mode-netto').style.background = (mode === 'netto') ? 'white' : 'transparent';
+document.getElementById('bk-mode-netto').style.color = (mode === 'netto') ? '#059669' : 'white';
+document.getElementById('bk-mode-netto').style.borderColor = (mode === 'netto') ? 'white' : 'rgba(255,255,255,0.4)';
+document.getElementById('bk-brutto-group').style.display = (mode === 'brutto') ? 'block' : 'none';
+document.getElementById('bk-netto-group').style.display = (mode === 'netto') ? 'block' : 'none';
+document.getElementById('bk-brutto-display').style.display = (mode === 'netto') ? 'block' : 'none';
+if (mode === 'brutto') bérkalkSzámol(); else bérkalkSzámolFromNettó();
+}
+
+function bérkalkSetTárs(típus) {
+bkTárs = típus;
+document.getElementById('bk-btn-tao').style.background = (típus === 'tao') ? 'white' : 'transparent';
+document.getElementById('bk-btn-tao').style.color = (típus === 'tao') ? '#059669' : 'white';
+document.getElementById('bk-btn-tao').style.borderColor = (típus === 'tao') ? 'white' : 'rgba(255,255,255,0.4)';
+document.getElementById('bk-btn-kiva').style.background = (típus === 'kiva') ? 'white' : 'transparent';
+document.getElementById('bk-btn-kiva').style.color = (típus === 'kiva') ? '#059669' : 'white';
+document.getElementById('bk-btn-kiva').style.borderColor = (típus === 'kiva') ? 'white' : 'rgba(255,255,255,0.4)';
+if (bkMode === 'brutto') bérkalkSzámol(); else bérkalkSzámolFromNettó();
+}
+
+function bérkalkResetBruttó() {
+const ora = parseFloat(document.getElementById('bk-ora').value) || 40;
+const arányosMin = Math.round(322800 * (ora / 40));
+document.getElementById('bk-arányos-minbér').textContent = arányosMin.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-brutto').value = arányosMin;
+bérkalkSzámol();
+}
+
+function bérkalkSzámol() {
+const brutto = parseFloat(document.getElementById('bk-brutto').value) || 0;
+const ora = parseFloat(document.getElementById('bk-ora').value) || 40;
+const arányosMin = Math.round(322800 * (ora / 40));
+document.getElementById('bk-arányos-minbér').textContent = arányosMin.toLocaleString('hu-HU') + ' Ft';
+const szja = Math.round(brutto * 0.15);
+const tb = Math.round(brutto * 0.185);
+const összes_levonás = szja + tb;
+const netto = brutto - összes_levonás;
+const munkáltatói_pct = (bkTárs === 'tao') ? 0.13 : 0.10;
+const munkáltatói = Math.round(brutto * munkáltatói_pct);
+const nav = szja + tb + munkáltatói;
+const összes_ktg = brutto + munkáltatói;
+document.getElementById('bk-szja').textContent = szja.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-tb').textContent = tb.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-összes-levonás').textContent = összes_levonás.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-netto').textContent = netto.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-munkáltatói-label').textContent = (bkTárs === 'tao') ? 'Szocho (13%)' : 'KIVA (10%)';
+document.getElementById('bk-munkáltatói').textContent = munkáltatói.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-nav').textContent = nav.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-összes-ktg').textContent = összes_ktg.toLocaleString('hu-HU') + ' Ft';
+}
+
+function bérkalkSzámolFromNettó() {
+const netto = parseFloat(document.getElementById('bk-netto-input').value) || 0;
+const brutto = Math.round(netto / 0.665);
+const ora = parseFloat(document.getElementById('bk-ora').value) || 40;
+const arányosMin = Math.round(322800 * (ora / 40));
+document.getElementById('bk-arányos-minbér').textContent = arányosMin.toLocaleString('hu-HU') + ' Ft';
+const szja = Math.round(brutto * 0.15);
+const tb = Math.round(brutto * 0.185);
+const összes_levonás = szja + tb;
+const netto_calc = brutto - összes_levonás;
+const munkáltatói_pct = (bkTárs === 'tao') ? 0.13 : 0.10;
+const munkáltatói = Math.round(brutto * munkáltatói_pct);
+const nav = szja + tb + munkáltatói;
+const összes_ktg = brutto + munkáltatói;
+document.getElementById('bk-brutto').value = brutto;
+document.getElementById('bk-brutto-value').textContent = brutto.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-szja').textContent = szja.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-tb').textContent = tb.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-összes-levonás').textContent = összes_levonás.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-netto').textContent = netto_calc.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-munkáltatói-label').textContent = (bkTárs === 'tao') ? 'Szocho (13%)' : 'KIVA (10%)';
+document.getElementById('bk-munkáltatói').textContent = munkáltatói.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-nav').textContent = nav.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('bk-összes-ktg').textContent = összes_ktg.toLocaleString('hu-HU') + ' Ft';
+}
+
+// Inicializálás betöltéskor
+document.addEventListener('DOMContentLoaded', function() {
+if (document.getElementById('bk-ora')) {
+bérkalkResetBruttó();
+}
+if (document.getElementById('osztak-brutto')) {
+osztakSzámol();
+}
+});
+
+// OSZTALÉK KALKULATOR JAVASCRIPT
+let osztakSzocho = true; // true = szocho van, false = csak SZJA
+let osztakMode = 'brutto'; // 'brutto' vagy 'netto'
+
+function osztakSetMode(mode) {
+osztakMode = mode;
+document.getElementById('osztak-mode-brutto').style.background = (mode === 'brutto') ? 'white' : 'transparent';
+document.getElementById('osztak-mode-brutto').style.color = (mode === 'brutto') ? '#7c3aed' : 'white';
+document.getElementById('osztak-mode-brutto').style.borderColor = (mode === 'brutto') ? 'white' : 'rgba(255,255,255,0.4)';
+document.getElementById('osztak-mode-netto').style.background = (mode === 'netto') ? 'white' : 'transparent';
+document.getElementById('osztak-mode-netto').style.color = (mode === 'netto') ? '#7c3aed' : 'white';
+document.getElementById('osztak-mode-netto').style.borderColor = (mode === 'netto') ? 'white' : 'rgba(255,255,255,0.4)';
+document.getElementById('osztak-brutto-group').style.display = (mode === 'brutto') ? 'block' : 'none';
+document.getElementById('osztak-netto-group').style.display = (mode === 'netto') ? 'block' : 'none';
+document.getElementById('osztak-brutto-display').style.display = (mode === 'netto') ? 'block' : 'none';
+if (mode === 'brutto') osztakSzámol(); else osztakSzámolFromNettó();
+}
+
+function osztakSetSzocho(vanSzocho) {
+osztakSzocho = vanSzocho;
+document.getElementById('osztak-btn-szochoval').style.background = vanSzocho ? 'white' : 'transparent';
+document.getElementById('osztak-btn-szochoval').style.color = vanSzocho ? '#7c3aed' : 'white';
+document.getElementById('osztak-btn-szochoval').style.borderColor = vanSzocho ? 'white' : 'rgba(255,255,255,0.4)';
+document.getElementById('osztak-btn-szochonelkül').style.background = !vanSzocho ? 'white' : 'transparent';
+document.getElementById('osztak-btn-szochonelkül').style.color = !vanSzocho ? '#7c3aed' : 'white';
+document.getElementById('osztak-btn-szochonelkül').style.borderColor = !vanSzocho ? 'white' : 'rgba(255,255,255,0.4)';
+document.getElementById('osztak-szocho-row').style.display = vanSzocho ? 'flex' : 'none';
+if (osztakMode === 'brutto') osztakSzámol(); else osztakSzámolFromNettó();
+}
+
+function osztakSzámol() {
+const brutto = parseFloat(document.getElementById('osztak-brutto').value) || 0;
+const szja = Math.round(brutto * 0.15);
+const szocho = osztakSzocho ? Math.round(brutto * 0.13) : 0;
+const összes_levonás = szja + szocho;
+const netto = brutto - összes_levonás;
+document.getElementById('osztak-szja').textContent = szja.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('osztak-szocho').textContent = szocho.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('osztak-összes-levonás').textContent = összes_levonás.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('osztak-netto').textContent = netto.toLocaleString('hu-HU') + ' Ft';
+}
+
+function osztakSzámolFromNettó() {
+const netto = parseFloat(document.getElementById('osztak-netto-input').value) || 0;
+const szorzó = osztakSzocho ? 0.72 : 0.85;
+const brutto = Math.round(netto / szorzó);
+const szja = Math.round(brutto * 0.15);
+const szocho = osztakSzocho ? Math.round(brutto * 0.13) : 0;
+const összes_levonás = szja + szocho;
+const netto_calc = brutto - összes_levonás;
+document.getElementById('osztak-brutto').value = brutto;
+document.getElementById('osztak-brutto-value').textContent = brutto.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('osztak-szja').textContent = szja.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('osztak-szocho').textContent = szocho.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('osztak-összes-levonás').textContent = összes_levonás.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('osztak-netto').textContent = netto_calc.toLocaleString('hu-HU') + ' Ft';
+}
+</script>
+
+</body>
+</html>
