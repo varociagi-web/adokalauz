@@ -1251,51 +1251,146 @@ Csak SZJA (15%)
 </div>
 </div>
 
-<!-- SZÉP KÁRTYA -->
-<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
-<h2><span>🎫</span> SZÉP Kártya</h2>
-<div class="category-content">
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
-<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
-<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Rekreációs keretösszeg</div>
-<div style="color: #ea580c; font-size: 1.4em; font-weight: bold;">450 000 Ft/év</div>
-<div style="color: #718096; font-size: 0.85em; margin-top: 5px;">Időarányosítani!</div>
-</div>
-<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
-<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Aktív Magyarok alszámla</div>
-<div style="color: #ea580c; font-size: 1.4em; font-weight: bold;">60 000 Ft/félév</div>
-</div>
-</div>
-<p style="color: #4a5568; font-size: 0.9em; margin-top: 15px;">
-<strong>Adó mértéke:</strong><br>
-• TAO cég: 1,18 × (15% SZJA + 13% szocho) = 33,04%<br>
-• KIVA cég: 1,18 × 15% SZJA + 10% KIVA = 27,70%
-</p>
-</div>
-</div>
 
 <!-- EFO KÁRTYA -->
 <div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
 <h2><span>👷</span> Egyszerűsített foglalkoztatás (EFO)</h2>
 <div class="category-content">
-<p style="color: #4a5568; margin-bottom: 10px;"><strong>Alapszabályok 2026-ban:</strong></p>
-<ul style="color: #4a5568; padding-left: 20px; line-height: 1.8;">
-<li>Évente <strong>120 napot</strong> dolgozhatnak</li>
-<li>Max. 5 egymást követő naptári napig</li>
-<li>Egy hónapon belül max. 15 napig ugyanazon munkáltatónál</li>
-<li><strong>ÚJ 2026:</strong> Munkavállalónként kell figyelni (nem munkáltatónként!)</li>
-</ul>
-<div style="margin-top: 15px;">
-<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c; margin-bottom: 10px;">
-<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Minimális órabér (szakképzettség NEM kell)</div>
+
+<div style="background: #fef3c7; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b; margin: 10px 0;">
+<p style="color: #92400e; font-weight: 600; margin-bottom: 5px;">👥 1 magánszemély max 120 nap/év</p>
+<p style="color: #78350f; margin: 0;">Max egybefüggő 5 nap | Max. havi 15 nap ugyanazon munkáltatónál</p>
+</div>
+
+<div style="background: #dcfce7; padding: 15px; border-radius: 8px; border-left: 4px solid #22c55e; margin: 10px 0;">
+<p style="color: #166534; font-weight: 600; margin: 0;">🆕 Új szabály 2026.01.01-től! Tartós megbízási jogviszony új fogalom. Kizárólag mezőgazdasági idénymunka esetén a magánszemély 120 napja + 90 nappal meghosszabbítható.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;">
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
+<div style="color: #718096; font-size: 0.85em; margin-bottom: 5px;">Min. órabér (szakképzettség NEM kell)</div>
 <div style="color: #ea580c; font-size: 1.3em; font-weight: bold;">1 578 Ft/óra</div>
 </div>
 <div style="background: #f9fafb; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
-<div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">Minimális órabér (szakképzettség igényel)</div>
+<div style="color: #718096; font-size: 0.85em; margin-bottom: 5px;">Min. órabér (szakképzettség KELL)</div>
 <div style="color: #ea580c; font-size: 1.3em; font-weight: bold;">1 866 Ft/óra</div>
 </div>
 </div>
-<p style="color: #718096; font-style: italic; margin-top: 15px; font-size: 0.9em;">+ További EFO részletek (közteher, napi bérek, stb.)...</p>
+
+<!-- Fajtái collapsible -->
+<div style="background: #dbeafe; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('efo-fajtai')">
+<p style="color: #1e40af; font-weight: 600; margin: 0;">📊 EFO közteher fajtánként <span style="float: right;">▼</span></p>
+</div>
+<div id="efo-fajtai" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 10px;">
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Foglalkoztatás fajtája</th>
+<th>Min.bér %-a</th>
+<th>Ft/nap</th>
+<th>Megjegyzés</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Alkalmi munka</td><td>1,50%</td><td><strong>4 800 Ft</strong></td><td>Vonatkozik rá a járulék</td></tr>
+<tr><td>Turisztikai idénymunka</td><td>0,75%</td><td><strong>2 400 Ft</strong></td><td>-</td></tr>
+<tr><td>Mezőgazd. idénymunka (0-120 nap)</td><td>0,75%</td><td><strong>2 400 Ft</strong></td><td>Előre be kell jelenteni</td></tr>
+<tr><td>Mezőgazd. idénymunka (121-210 nap)</td><td>1,125%</td><td><strong>3 600 Ft</strong></td><td>Foglalkoztató döntésétől függ, ellátás 15%-a</td></tr>
+<tr><td>Filmipari statiszta</td><td>3,00%</td><td><strong>9 700 Ft</strong></td><td>Lehet folyamatosan fennálló megbízás, attól nem kell tartósnak minősíteni</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- EFO közteher collapsible -->
+<div style="background: #e0e7ff; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('efo-kozteher')">
+<p style="color: #3730a3; font-weight: 600; margin: 0;">📊 EFO minimálbér fajtánként <span style="float: right;">▼</span></p>
+</div>
+<div id="efo-kozteher" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 10px;">
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Foglalkoztatás fajtája</th>
+<th>Min.bér %-ában</th>
+<th>Ft/nap</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Alkalmi munka</td><td>4,2%</td><td><strong>13 600 Ft</strong></td></tr>
+<tr><td>Turisztikai idénymunka</td><td>2,1%</td><td><strong>6 800 Ft</strong></td></tr>
+<tr><td>Mezőgazd. idénymunka (0-120 nap)</td><td>2,1%</td><td><strong>6 800 Ft</strong></td></tr>
+<tr><td>Mezőgazd. idénymunka (121-210 nap)</td><td>3,15%</td><td><strong>10 200 Ft</strong></td></tr>
+<tr><td>Filmipari statiszta</td><td>8,4%</td><td><strong>27 100 Ft</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- Létszámkorlátok collapsible -->
+<div style="background: #fef3c7; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('efo-letszam')">
+<p style="color: #92400e; font-weight: 600; margin: 0;">🔍 Foglalkoztatói létszámkorlátok <span style="float: right;">▼</span></p>
+</div>
+<div id="efo-letszam" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 10px;">
+<div style="background: #fef3c7; padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+<p style="color: #92400e; font-size: 0.9em; margin-bottom: 5px;">Foglalkoztató éves létszámkorlátja (1. és 7. hónap megelőző 6 havi létszám szerint)</p>
+<p style="color: #78350f; font-size: 0.9em; margin: 0;">⚠️ 300 eFt-ot meghaladó adótartozás esetén: EFO közteher + szocho + rehab.hozzájár. + levont SZJA előleg</p>
+</div>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Foglalkoztató létszáma</th>
+<th>Max. EFO létszám/nap</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>&lt; 1 fő</td><td>1 fő naponta</td></tr>
+<tr><td>1-5 fő</td><td>2 fő naponta</td></tr>
+<tr><td>6-20 fő</td><td>4 fő naponta</td></tr>
+<tr><td>20 fő felett</td><td>létszám × 20%</td></tr>
+</tbody>
+</table>
+</div>
+<div style="background: #dcfce7; padding: 12px; border-radius: 8px; margin-top: 12px;">
+<p style="color: #166534; font-size: 0.9em; margin: 0;">✅ <strong>Létszámkorlát NEM vonatkozik:</strong> Szociális szövetkezet, Filmipari statiszta</p>
+</div>
+</div>
+
+<!-- Mentesített keretek collapsible -->
+<div style="background: #f0fdf4; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('efo-mentesites')">
+<p style="color: #166534; font-weight: 600; margin: 0;">💰 Mentesített keretösszegek és napi bérek <span style="float: right;">▼</span></p>
+</div>
+<div id="efo-mentesites" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 10px;">
+<div style="background: #dcfce7; padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+<p style="color: #166534; font-size: 0.9em; margin: 0;">A munkavállalónak nem kell jövedelmet megállapítania és SZJA-bevallást benyújtania, ha a bevétele nem haladja meg a mentesített keretösszeget (napi bér 130%-a).</p>
+</div>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Munkakör típusa</th>
+<th>Mentesített keretösszeg</th>
+<th>Számítás</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Szakképesítést igénylő</td><td><strong>22 308 Ft/nap</strong></td><td>Garantált bérminimum × 130%</td></tr>
+<tr><td>Szakképesítést nem igénylő</td><td><strong>19 305 Ft/nap</strong></td><td>Minimálbér × 130%</td></tr>
+</tbody>
+</table>
+</div>
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 8px;"><strong>Max napi munkabér:</strong> <span style="color: #ea580c; font-weight: bold;">29 700 Ft/nap/fő</span></p>
+<p style="color: #64748b; font-size: 0.9em; margin-bottom: 12px;">Az egyszerűsített foglalkoztatás keretében kifizethető maximális napi munkabér</p>
+<p style="color: #4a5568; margin-bottom: 8px;"><strong>Filmipari statiszta max. napidíj:</strong> <span style="color: #ea580c; font-weight: bold;">38 700 Ft</span></p>
+<p style="color: #64748b; font-size: 0.9em; margin-bottom: 12px;">Minimálbér × 12%, 100 Ft-ra kerekítve</p>
+<p style="color: #4a5568; margin-bottom: 5px;"><strong>Filmipari statiszta:</strong> Mentesített</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">A filmipari statisztaként végzett alkalmi munka bevétele után nem kell jövedelmet megállapítani és bevallást benyújtani</p>
+</div>
+</div>
+
 </div>
 </div>
 
@@ -1304,7 +1399,8 @@ Csak SZJA (15%)
 <h2><span>🚗</span> Cégautóadó</h2>
 <div class="category-content">
 
-<h3 style="color: #2d3748; margin-bottom: 15px;">Éves cégautóadó mértéke 2026-ban</h3>
+<h3 style="color: #2d3748; margin-bottom: 5px;">Havi cégautóadó mértéke 2026-ban</h3>
+<p style="color: #64748b; font-size: 0.85em; margin: 0 0 15px 0;">Az adót negyedévente kell megfizetni, az alábbi havi összegek alapján.</p>
 
 <div class="table-container">
 <table>
@@ -1319,47 +1415,600 @@ Csak SZJA (15%)
 <tbody>
 <tr>
 <td>0-50</td>
-<td>38 500 Ft</td>
-<td>20 000 Ft</td>
-<td>17 500 Ft</td>
+<td>38 500 Ft/hó</td>
+<td>20 000 Ft/hó</td>
+<td>17 500 Ft/hó</td>
 </tr>
 <tr>
 <td>51-90</td>
-<td>51 000 Ft</td>
-<td>25 000 Ft</td>
-<td>20 000 Ft</td>
+<td>51 000 Ft/hó</td>
+<td>25 000 Ft/hó</td>
+<td>20 000 Ft/hó</td>
 </tr>
 <tr>
 <td>91-120</td>
-<td>76 000 Ft</td>
-<td>51 000 Ft</td>
-<td>25 000 Ft</td>
+<td>76 000 Ft/hó</td>
+<td>51 000 Ft/hó</td>
+<td>25 000 Ft/hó</td>
 </tr>
 <tr>
 <td>120 felett</td>
-<td>101 000 Ft</td>
-<td>76 000 Ft</td>
-<td>51 000 Ft</td>
+<td>101 000 Ft/hó</td>
+<td>76 000 Ft/hó</td>
+<td>51 000 Ft/hó</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-<div style="background: #f0f9ff; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #3b82f6;">
+<div style="background: #f0f9ff; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #3b82f6;">
 <p style="color: #1e40af; font-size: 0.9em; margin: 0;">
-<strong>💡 Fontos:</strong> A cégautóadót a magánszemély magáncélú használata esetén kell megfizetni. 
-Az adót <strong>éves összegben</strong> kell bevallani és megfizetni.
+<strong>💡 Fontos:</strong> A cégautóadót a magánszemély magáncélú használata esetén kell megfizetni.
+Az adót <strong>negyedévente</strong> kell bevallani és megfizetni (havi összeg × 3 hónap).
 </p>
 </div>
 
+<!-- Kalkulátor -->
+<div onclick="event.stopPropagation()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 18px; border-radius: 10px; margin: 15px 0; border: 3px solid #047857;">
+<div style="color: white; font-weight: bold; font-size: 1.05em; margin-bottom: 4px;">🚗 Cégautóadó kalkulátor</div>
+<div style="color: rgba(255,255,255,0.8); font-size: 0.82em; margin-bottom: 14px;">Adja meg a gépjármű teljesítményét és környezetvédelmi osztályát</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div>
+<label style="color: rgba(255,255,255,0.85); font-size: 0.8em;">Teljesítmény (kW)</label>
+<input type="number" id="cegauto-kw" min="0" step="1" placeholder="pl. 85"
+style="width: 100%; padding: 8px 10px; border: none; border-radius: 6px; font-size: 1.05em; margin-top: 3px;"
+oninput="cegautoSzámol()">
+</div>
+
+<div>
+<label style="color: rgba(255,255,255,0.85); font-size: 0.8em; display: block; margin-bottom: 6px;">Környezetvédelmi osztály</label>
+<div style="display: flex; gap: 6px; flex-wrap: wrap;">
+<button id="cegauto-btn-0-4" onclick="cegautoSetKorny('0-4')"
+style="flex: 1; min-width: 110px; padding: 7px; border: 2px solid white; border-radius: 6px; background: white; color: #059669; font-weight: bold; font-size: 0.85em; cursor: pointer;">
+"0"-"4"
+</button>
+<button id="cegauto-btn-5" onclick="cegautoSetKorny('5')"
+style="flex: 1; min-width: 110px; padding: 7px; border: 2px solid rgba(255,255,255,0.4); border-radius: 6px; background: transparent; color: white; font-weight: bold; font-size: 0.85em; cursor: pointer;">
+"5", "14-15"
+</button>
+<button id="cegauto-btn-6-10" onclick="cegautoSetKorny('6-10')"
+style="flex: 1; min-width: 110px; padding: 7px; border: 2px solid rgba(255,255,255,0.4); border-radius: 6px; background: transparent; color: white; font-weight: bold; font-size: 0.85em; cursor: pointer;">
+"6"-"10"
+</button>
+</div>
 </div>
 </div>
 
-<!-- HIPA KÁRTYA - PLACEHOLDER -->
+<div style="margin-top: 14px; background: rgba(255,255,255,0.15); border-radius: 8px; padding: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+<div style="flex: 1; min-width: 140px; text-align: center;">
+<div style="color: rgba(255,255,255,0.7); font-size: 0.75em; margin-bottom: 2px;">Havi adó</div>
+<div id="cegauto-havi" style="color: white; font-size: 1.4em; font-weight: bold;">0 Ft</div>
+</div>
+<div style="flex: 1; min-width: 140px; text-align: center;">
+<div style="color: rgba(255,255,255,0.7); font-size: 0.75em; margin-bottom: 2px;">Negyedéves adó</div>
+<div id="cegauto-negyedev" style="color: white; font-size: 1.4em; font-weight: bold;">0 Ft</div>
+</div>
+<div style="flex: 1; min-width: 140px; text-align: center;">
+<div style="color: rgba(255,255,255,0.7); font-size: 0.75em; margin-bottom: 2px;">Éves adó</div>
+<div id="cegauto-eves" style="color: white; font-size: 1.4em; font-weight: bold;">0 Ft</div>
+</div>
+</div>
+<div style="color: rgba(255,255,255,0.6); font-size: 0.75em; margin-top: 8px; text-align: center;">
+Teljesítmény kategória: <span id="cegauto-kategoria" style="font-weight: bold;">-</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- MUNKAÜGY KÁRTYA - TELJES -->
 <div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
-<h2><span>🏠</span> HIPA (Helyi iparűzési adó)</h2>
+<h2><span>💼</span> Munkaügy</h2>
 <div class="category-content">
-<p style="color: #718096; font-style: italic;">HIPA számítások és részletek a régi verzióból...</p>
+
+<!-- SZABADSÁG -->
+<div style="background: #dbeafe; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('szabadsag-reszletek')">
+<p style="color: #1e40af; font-weight: 600; margin: 0;">🏖️ Szabadság <span style="float: right;">▼</span></p>
+</div>
+
+<div id="szabadsag-reszletek" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 15px;">
+
+<h4 style="color: #4a5568; margin: 15px 0 10px 0;">📅 Alapszabadság életkor szerint</h4>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Életkor</th>
+<th>Nap</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>14 – 18</td><td>25</td></tr>
+<tr><td>19 – 24</td><td>20</td></tr>
+<tr><td>25 – 27</td><td>21</td></tr>
+<tr><td>28 – 30</td><td>22</td></tr>
+<tr><td>31 – 32</td><td>23</td></tr>
+<tr><td>33 – 34</td><td>24</td></tr>
+<tr><td>35 – 36</td><td>25</td></tr>
+<tr><td>37 – 38</td><td>26</td></tr>
+<tr><td>39 – 40</td><td>27</td></tr>
+<tr><td>41 – 42</td><td>28</td></tr>
+<tr><td>43 – 44</td><td>29</td></tr>
+<tr><td>45 felett</td><td>30</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4 style="color: #4a5568; margin: 15px 0 10px 0;">🎁 Pótszabadság</h4>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Jogcím</th>
+<th>Nap</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1 gyerek</td><td>2</td></tr>
+<tr><td>2 gyerek</td><td>4</td></tr>
+<tr><td>3 vagy több gyerek</td><td>7</td></tr>
+<tr><td>Fogyatékos gyerek</td><td>+2</td></tr>
+<tr><td>Megváltozott munkaképességű</td><td>5</td></tr>
+<tr><td>Földalatti munkavégzés</td><td>5</td></tr>
+<tr><td>Apaszabadság (100% bér)</td><td>5</td></tr>
+<tr><td>Apaszabadság (40% bér)</td><td>5</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: #f0f9ff; padding: 15px; border-radius: 8px; border-left: 4px solid #0284c7; margin: 15px 0;">
+<p style="color: #075985; font-weight: 600; margin-bottom: 8px;">👶 Szülői szabadság</p>
+<p style="color: #0c4a6e; margin: 0;"><strong>Max 44 nap</strong> (feltételek érvényesítendők)</p>
+</div>
+
+</div>
+
+<!-- FELMONDÁSI IDŐ -->
+<div style="background: #fef3c7; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('felmontas-reszletek')">
+<p style="color: #92400e; font-weight: 600; margin: 0;">⏱️ Felmondási idő <span style="float: right;">▼</span></p>
+</div>
+
+<div id="felmontas-reszletek" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 15px;">
+
+<h4 style="color: #4a5568; margin: 15px 0 10px 0;">Munkaviszony időtartama szerint</h4>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Munkaviszony időtartama</th>
+<th>Felmondási idő</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>0–2,99 év</td><td>30 nap</td></tr>
+<tr><td>3–4,99 év</td><td>35 nap</td></tr>
+<tr><td>5–7,99 év</td><td>45 nap</td></tr>
+<tr><td>8–9,99 év</td><td>50 nap</td></tr>
+<tr><td>10–14,99 év</td><td>55 nap</td></tr>
+<tr><td>15–17,99 év</td><td>60 nap</td></tr>
+<tr><td>18–19,99 év</td><td>70 nap</td></tr>
+<tr><td>20 év vagy több</td><td>90 nap</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: #fef3c7; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b; margin: 15px 0;">
+<p style="color: #92400e; margin: 0;">⚠️ <strong>Maximum 6 hónap lehet a felmondási idő</strong></p>
+</div>
+
+</div>
+
+<!-- VÉGKIELÉGÍTÉS -->
+<div style="background: #e0e7ff; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('vegkielegites-reszletek')">
+<p style="color: #3730a3; font-weight: 600; margin: 0;">💼 Végkielégítés <span style="float: right;">▼</span></p>
+</div>
+
+<div id="vegkielegites-reszletek" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 15px;">
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Munkaviszony időtartama</th>
+<th>Végkielégítés összege</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>3-4 év</td><td>1 havi</td></tr>
+<tr><td>5-9 év</td><td>2 havi</td></tr>
+<tr><td>10-14 év</td><td>3 havi</td></tr>
+<tr><td>15-19 év</td><td>4 havi</td></tr>
+<tr><td>20-24 év</td><td>5 havi</td></tr>
+<tr><td>25 év felett</td><td>6 havi</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Nyugdíj előtt max 5 év + 1 hó:</strong> Összesen legfeljebb 6 havi</p>
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Nyugdíj előtt max 5 év + 2 hó:</strong> 60% lesz a mértéke</p>
+<p style="color: #4a5568; margin: 0;"><strong>Nyugdíj előtt max 5 év + 3 hó:</strong> Speciális szabály</p>
+</div>
+
+</div>
+
+<!-- MUNKASZÜNETI NAPOK -->
+<div style="background: #dcfce7; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('munkaszuneti-reszletek')">
+<p style="color: #166534; font-weight: 600; margin: 0;">📅 Munkaszüneti napok 2026 <span style="float: right;">▼</span></p>
+</div>
+
+<div id="munkaszuneti-reszletek" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 15px;">
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Dátum</th>
+<th>Munkaszüneti nap</th>
+<th>Áthelyezett munkanap</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>01.01.</td><td>Új év napja</td><td>nincs (csütörtök)</td></tr>
+<tr><td>01.02.</td><td>-</td><td>Áthelyezett munkanap 01.02-hoz</td></tr>
+<tr><td>01.10.</td><td>-</td><td>Áthelyezett pihenőnap</td></tr>
+<tr><td>03.15.</td><td>Nemzeti Ünnep</td><td>nincs (vasárnap)</td></tr>
+<tr><td>04.03.</td><td>Nagypéntek</td><td>nincs (péntek)</td></tr>
+<tr><td>04.05.</td><td>Húsvét vasárnap</td><td>nincs (vasárnap)</td></tr>
+<tr><td>04.06.</td><td>Húsvét hétfő</td><td>nincs (hétfő)</td></tr>
+<tr><td>05.01.</td><td>Munka ünnepe</td><td>nincs (péntek)</td></tr>
+<tr><td>05.24.</td><td>Pünkösd vasárnap</td><td>nincs (vasárnap)</td></tr>
+<tr><td>05.25.</td><td>Pünkösd hétfő</td><td>nincs (hétfő)</td></tr>
+<tr><td>08.08.</td><td>-</td><td>Áthelyezett pihenőnap</td></tr>
+<tr><td>08.20.</td><td>Államalapítás</td><td>nincs (csütörtök)</td></tr>
+<tr><td>08.21.</td><td>-</td><td>Áthelyezett munkanap 08.21-hez</td></tr>
+<tr><td>10.23.</td><td>1956-os forradalom</td><td>nincs (péntek)</td></tr>
+<tr><td>11.01.</td><td>Mindenszentek</td><td>nincs (vasárnap)</td></tr>
+<tr><td>12.12.</td><td>-</td><td>Áthelyezett pihenőnap</td></tr>
+<tr><td>12.24.</td><td>-</td><td>Áthelyezett munkanap 12.24-hez</td></tr>
+<tr><td>12.25.</td><td>Karácsony</td><td>nincs (péntek)</td></tr>
+<tr><td>12.26.</td><td>Karácsony</td><td>nincs (szombat)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: #dcfce7; padding: 15px; border-radius: 8px; border-left: 4px solid #22c55e; margin: 15px 0;">
+<p style="color: #166534; margin: 0;">💡 <strong>Áthelyezett munkanapok 2026-ban:</strong> 01.02., 08.21., 12.24.</p>
+</div>
+
+</div>
+
+<!-- JÖVEDELEMLETILTÁS -->
+<div style="background: #fef2f2; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('jovedelemletiltas-reszletek')">
+<p style="color: #991b1b; font-weight: 600; margin: 0;">⚖️ Jövedelemletiltás <span style="float: right;">▼</span></p>
+</div>
+
+<div id="jovedelemletiltas-reszletek" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 15px;">
+
+<div style="background: #fef3c7; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b; margin-bottom: 15px;">
+<p style="color: #92400e; margin: 0;">📅 <strong>Változás: 2025.07.01-től</strong></p>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Mentes a végrehajtás alól:</strong></p>
+<p style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">Min.bér nettó összegének 60%-a = 128 797 Ft + családi kedvezmény nettó összege*</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">* Csak a 2025.07.01 után indult végrehajtás esetén mentes a családi kedvezmény!</p>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Korlátozás nélkül végrehajtás alá vonható:</strong></p>
+<p style="color: #2d3748; font-weight: 600; margin: 0;">Nettó 200 000 Ft/hó feletti rész</p>
+</div>
+
+</div>
+
+<!-- ADÓMENTES JUTTATÁSOK -->
+<div style="background: #f0fdf4; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('adomentes-reszletek')">
+<p style="color: #166534; font-weight: 600; margin: 0;">🎁 Adómentes juttatások <span style="float: right;">▼</span></p>
+</div>
+
+<div id="adomentes-reszletek" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 15px;">
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Juttatás megnevezése</th>
+<th>Adómentes összeg</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Sportrendezvényre szóló belépő</td><td>322 800 Ft/év</td></tr>
+<tr><td>Kulturális szolgáltatás belépő/bérlet</td><td>322 800 Ft/év</td></tr>
+<tr><td>Állatkertbe szóló belépő/bérlet</td><td>322 800 Ft/év</td></tr>
+<tr><td>Távmunka költségtérítése</td><td>Max 32 280 Ft/hó</td></tr>
+<tr><td>Óvoda, bölcsődei díj térítése</td><td>Teljes összege</td></tr>
+<tr><td>Járványügyi szűrővizsgálat</td><td>Teljes összege</td></tr>
+<tr><td>Járványügyi védőoltás</td><td>Teljes összege</td></tr>
+<tr><td>Kerékpár használat</td><td>Teljes összege</td></tr>
+<tr><td>Közösségi autómegosztás</td><td>Teljes összege</td></tr>
+<tr><td>Diákhitel törlesztése</td><td>Teljes összege</td></tr>
+<tr><td>Borászati termék juttatása</td><td>Teljes összege</td></tr>
+<tr><td>Csekély értékű ajándék</td><td>3 × 32 280 Ft/év = 96 840 Ft/év</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: #fff7ed; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b; margin-top: 15px;">
+<p style="color: #92400e; margin-bottom: 10px;"><strong>📋 Béren kívüli juttatás:</strong></p>
+<p style="color: #78350f; font-size: 0.95em; margin-bottom: 8px;">Adó: <strong>15% SZJA + 13% szocho</strong> vagy <strong>10% KIVA</strong></p>
+<p style="color: #92400e; margin-bottom: 10px;"><strong>Néhány egyes meghatározott juttatás:</strong></p>
+<p style="color: #78350f; font-size: 0.95em; margin: 0;">Adó: <strong>33,4%</strong> vagy KIVA-s <strong>27,7%</strong></p>
+</div>
+
+<div style="background: #dbeafe; padding: 12px; border-radius: 8px; border-left: 4px solid #3b82f6; margin-top: 15px;">
+<p style="color: #1e40af; font-size: 0.9em; margin: 0;">💡 <strong>Csekély értékű ajándék:</strong> Évente 3 alkalommal, max. a minimálbér 10%-áig</p>
+</div>
+
+</div>
+
+<!-- SZÉP KÁRTYA -->
+<div style="background: #fff7ed; padding: 12px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('szep-reszletek')">
+<p style="color: #ea580c; font-weight: 600; margin: 0;">🎫 SZÉP Kártya <span style="float: right;">▼</span></p>
+</div>
+
+<div id="szep-reszletek" style="display: none; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 15px;">
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+<div style="background: #fff7ed; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
+<div style="color: #9a3412; font-size: 0.9em; margin-bottom: 5px; font-weight: 600;">Rekreációs keretösszeg</div>
+<div style="color: #ea580c; font-size: 1.5em; font-weight: bold;">450 000 Ft/év</div>
+<div style="color: #9a3412; font-size: 0.85em; margin-top: 5px;">⚠️ Időarányosítani!</div>
+</div>
+<div style="background: #fff7ed; padding: 15px; border-radius: 8px; border-left: 4px solid #fb923c;">
+<div style="color: #9a3412; font-size: 0.9em; margin-bottom: 5px; font-weight: 600;">Aktív Magyarok alszámla</div>
+<div style="color: #ea580c; font-size: 1.5em; font-weight: bold;">60 000 Ft/félév</div>
+</div>
+</div>
+
+<div style="background: #dbeafe; padding: 15px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+<p style="color: #1e40af; font-weight: 600; margin-bottom: 10px;">📊 Adó mértéke:</p>
+<ul style="color: #1e3a8a; padding-left: 20px; line-height: 1.8; margin: 0;">
+<li><strong>TAO cég:</strong> 1,18 × (15% SZJA + 13% szocho) = <strong>33,04%</strong></li>
+<li><strong>KIVA cég:</strong> 1,18 × 15% SZJA + 10% KIVA = <strong>27,70%</strong></li>
+</ul>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- HIPA KÁRTYA -->
+<div class="category-card" onclick="toggleCategory(this)" style="margin-bottom: 15px;">
+<h2><span>🏭</span> HIPA (Helyi iparűzési adó)</h2>
+<div class="category-content">
+
+<div style="background: #e0f2fe; padding: 15px; border-radius: 8px; border-left: 4px solid #0284c7; margin: 10px 0;">
+<p style="color: #075985; font-weight: 600; margin: 0;">📋 A helyi adók rendszerében az önkormányzatok által a leginkább állandó jelleggel alkalmazott közteher.</p>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Adókötelezettség:</strong> Székhely vagy telephely alapján</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">Helyi iparűzési adót köteles fizetni az a vállalkozó, akinek a székhelye vagy a telephelye az adott önkormányzat területén található, és ott vállalkozási (iparűzési) tevékenységet folytat részben vagy egészben.</p>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Adóköteles tevékenység:</strong> Nyereség-, ill. jövedelemszerzésre irányuló</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">A vállalkozó által ilyen minőségben végzett nyereség-, illetőleg jövedelemszerzésre irányuló tevékenysége.</p>
+</div>
+
+<!-- Adóalap számítása collapsible -->
+<div style="background: #e0f2fe; padding: 15px; border-radius: 8px; margin: 10px 0; cursor: pointer;" onclick="event.stopPropagation(); toggleSubSection('hipa-adoalap')">
+<p style="color: #075985; font-weight: 600; margin: 0;">📊 Adóalap számítása és levonási korlátok <span style="float: right;">▼</span></p>
+<p style="color: #0284c7; font-size: 0.85em; margin: 5px 0 0 0;">Kattints a kibontáshoz</p>
+</div>
+
+<div id="hipa-adoalap" style="display: none; margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+<div style="background: #dbeafe; padding: 15px; border-radius: 8px; border-left: 4px solid #3b82f6; margin-bottom: 15px;">
+<p style="color: #1e40af; font-weight: 600; margin: 0 0 10px 0;">📋 Az iparűzési tevékenység esetén az adó alapjának levezetése:</p>
+</div>
+
+<div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<div style="font-weight: bold; margin-bottom: 10px; color: #2d3748;">+ Nettó árbevétel</div>
+<div style="margin-left: 20px; margin-bottom: 5px; color: #4a5568;">- Eladott áruk beszerzési értéke és közvetített szolgáltatások</div>
+<div style="margin-left: 20px; margin-bottom: 5px; color: #4a5568;">- Alvállalkozói teljesítések</div>
+<div style="margin-left: 20px; margin-bottom: 5px; color: #4a5568;">- Alapanyagköltség</div>
+<div style="margin-left: 20px; margin-bottom: 10px; color: #4a5568;">- Alapkutatás, alkalmazott kutatás, kísérleti fejlesztés elszámolt közvetlen költsége</div>
+<div style="font-weight: bold; border-top: 2px solid #3b82f6; padding-top: 10px; color: #3b82f6;">= Adóalap</div>
+</div>
+
+<div style="background: #fef3c7; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b; margin: 10px 0;">
+<p style="color: #92400e; font-size: 0.9em; margin: 0;"><strong>⚠️ Több telephely esetén:</strong> Ha a vállalkozás több településen rendelkezik telephellyel, akkor az iparűzési adó alapját - a törvényi előírásoknak megfelelően - meg kell osztania a települések között.</p>
+</div>
+
+<h4 style="color: #2d3748; margin: 20px 0 10px 0;">📊 Eladott áruk beszerzési érték és közvetített szolgáltatások levonhatóságának korlátja:</h4>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Nettó árbevétel sávok</th>
+<th>Levonható összeg %-a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 – 500 millió Ft meg nem haladó</td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>500 millió Ft – 20 milliárd Ft meg nem haladó</td>
+<td><strong>85%</strong></td>
+</tr>
+<tr>
+<td>20 milliárd Ft – 80 milliárd Ft meg nem haladó</td>
+<td><strong>75%</strong></td>
+</tr>
+<tr>
+<td>80 milliárd Ft meghaladó</td>
+<td><strong>70%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="background: #f0fdf4; padding: 15px; border-radius: 8px; border-left: 4px solid #22c55e; margin-top: 20px;">
+<p style="color: #166534; font-weight: 600; margin: 0 0 10px 0;">✨ Speciális HIPA alapmegállapítási lehetőségek</p>
+
+<div style="background: white; padding: 12px; border-radius: 6px; margin: 10px 0;">
+<p style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">📊 KIVA alanyok egyszerűsített módszere</p>
+<p style="color: #4a5568; font-size: 0.9em; margin: 0;">A <strong>kisvállalati adó (KIVA)</strong> alanyai választhatják azt a lehetőséget, hogy a helyi iparűzési adó alapját <strong>a kisvállalati adó alapjának 120 százalékában</strong> határozzák meg.</p>
+</div>
+
+<div style="background: white; padding: 12px; border-radius: 6px; margin: 10px 0;">
+<p style="color: #2d3748; font-weight: 600; margin-bottom: 8px;">💡 Egyszerűsített adóalap (max 25M Ft bevétel) - 2023.01.01-től</p>
+<p style="color: #4a5568; font-size: 0.9em; margin-bottom: 12px;">Egyszerűsített adóalap megállapítást választhatnak azon adóalanyok, amelyek <strong>éves bevétele nem éri el a 25 millió forintot</strong>.</p>
+
+<!-- Részletes kifejtés collapsible -->
+<div style="background: #f0f9ff; padding: 12px; border-radius: 6px; cursor: pointer; margin-top: 10px;" onclick="event.stopPropagation(); toggleSubSection('egyszerusitett-ipa-reszletek')">
+<p style="color: #0369a1; font-weight: 600; font-size: 0.9em; margin: 0;">📋 Részletes szabályok és táblázat <span style="float: right;">▼</span></p>
+</div>
+
+<div id="egyszerusitett-ipa-reszletek" style="display: none; margin-top: 10px; padding: 12px; background: #f8fafc; border-radius: 6px;">
+
+<div style="background: #dcfce7; padding: 12px; border-radius: 6px; border-left: 4px solid #22c55e; margin-bottom: 12px;">
+<p style="color: #166534; font-size: 0.9em; margin: 0;"><strong>🆕 2023.01.01-től új lehetőség!</strong><br>
+A kisvállalkozóknak lehetőségük van választani egy új, egyszerűsített adóalap szerinti adózást, melynek feltétele, hogy az éves bevétel nem haladhatja meg a 25 000 000 Ft-ot.</p>
+</div>
+
+<p style="color: #2d3748; font-weight: 600; margin: 12px 0 8px 0; font-size: 0.95em;">📊 Sávosan differenciált adó:</p>
+
+<div class="table-container">
+<table style="font-size: 0.9em;">
+<thead>
+<tr>
+<th>Bevételi határok</th>
+<th>Adóalap</th>
+<th>Adó (max 2%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 < 12 000 000 Ft</td>
+<td>2 500 000 Ft</td>
+<td><strong>50 000 Ft</strong></td>
+</tr>
+<tr>
+<td>12 000 000 < 18 000 000 Ft</td>
+<td>6 000 000 Ft</td>
+<td><strong>120 000 Ft</strong></td>
+</tr>
+<tr>
+<td>18 000 000 < 25 000 000 Ft</td>
+<td>8 500 000 Ft</td>
+<td><strong>170 000 Ft</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p style="color: #2d3748; font-weight: 600; margin: 12px 0 8px 0; font-size: 0.95em;">✅ Egyszerűsítés:</p>
+
+<ul style="color: #4a5568; font-size: 0.9em; padding-left: 20px; line-height: 1.6;">
+<li><strong>Adóbevallás:</strong> Csak eltérés esetén (ha az előző évi bevételi sávhoz képest eltérés van)</li>
+<li><strong>Adófizetési kötelezettség:</strong> Évente egyszer</li>
+</ul>
+
+<p style="color: #2d3748; font-weight: 600; margin: 12px 0 8px 0; font-size: 0.95em;">📋 A választás szabályai:</p>
+
+<ul style="color: #4a5568; font-size: 0.9em; padding-left: 20px; line-height: 1.6;">
+<li><strong>Választás időtartama:</strong> Teljes adóévre (addig érvényben, amíg vissza nem vonja)</li>
+<li><strong>⚠️ Telephely szerinti szabály:</strong> A fizetendő adó a székhelye és az összes telephelye vonatkozásában külön-külön kerül megállapításra. Több település esetén lehet, hogy nem éri meg!</li>
+</ul>
+
+</div>
+</div>
+</div>
+
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Adó maximális mértéke:</strong> Az adóalap 2%-a</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">Az önkormányzatok saját döntésük alapján eltérhetnek ettől. Az önkormányzatok által bevezetett összes helyi adóról a Magyar Államkincstár vezet nyilvántartást.</p>
+</div>
+
+<h3 style="color: #2d3748; margin: 20px 0 10px 0;">📅 Bevallási és fizetési határidők</h3>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Helyi iparűzésiadó-előleg:</strong> Március 15. és Szeptember 15.</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">Évente kétszer kell megfizetni</p>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Helyi iparűzésiadó bevallás és adó megfizetése:</strong> Május 31.</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">Az adóévet követő év május 31-ig</p>
+</div>
+
+<!-- HIPA záróbevallás kalkulátor -->
+<div onclick="event.stopPropagation()" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 18px; border-radius: 10px; margin: 15px 0; border: 3px solid #1d4ed8;">
+<div style="color: white; font-weight: bold; font-size: 1.05em; margin-bottom: 12px;">📅 EV szünetelés – HIPA záróbevallás határidő számító</div>
+<div style="color: rgba(255,255,255,0.85); font-size: 0.85em; margin-bottom: 10px;">A szünetelés kezdőnapjától számított 180. napra vonatkozóan kell HIPA záróbevallást beadni</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+<label style="color: white; font-size: 0.9em; white-space: nowrap;">Szünetelés kezdőnapja:</label>
+<input type="date" id="hipa-szuneteles-datum"
+style="padding: 8px 12px; border: none; border-radius: 6px; font-size: 1em; flex: 1; min-width: 180px; max-width: 220px;"
+onchange="számolHIPA()" oninput="számolHIPA()">
+</div>
+<div id="hipa-eredmeny" style="margin-top: 14px; display: none;">
+<div style="background: rgba(255,255,255,0.15); border-radius: 8px; padding: 12px;">
+<div style="color: rgba(255,255,255,0.8); font-size: 0.82em; margin-bottom: 4px;" id="hipa-szoveg"></div>
+<div style="color: white; font-size: 1.4em; font-weight: bold;" id="hipa-hatarido"></div>
+</div>
+</div>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Adó maximális mértéke:</strong> Az adóalap 2%-a</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">Az önkormányzatok saját döntésük alapján eltérhetnek ettől. Az önkormányzatok által bevezetett összes helyi adóról a Magyar Államkincstár vezet nyilvántartást.</p>
+</div>
+
+<h3 style="color: #2d3748; margin: 20px 0 10px 0;">📅 Bevallási és fizetési határidők</h3>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Helyi iparűzésiadó-előleg:</strong> Március 15. és Szeptember 15.</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">Évente kétszer kell megfizetni</p>
+</div>
+
+<div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin: 10px 0;">
+<p style="color: #4a5568; margin-bottom: 10px;"><strong>Helyi iparűzésiadó bevallás és adó megfizetése:</strong> Május 31.</p>
+<p style="color: #64748b; font-size: 0.9em; margin: 0;">Az adóévet követő év május 31-ig</p>
+</div>
+
+<!-- HIPA záróbevallás kalkulátor -->
+<div onclick="event.stopPropagation()" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 18px; border-radius: 10px; margin: 15px 0; border: 3px solid #1d4ed8;">
+<div style="color: white; font-weight: bold; font-size: 1.05em; margin-bottom: 12px;">📅 EV szünetelés – HIPA záróbevallás határidő számító</div>
+<div style="color: rgba(255,255,255,0.85); font-size: 0.85em; margin-bottom: 10px;">A szünetelés kezdőnapjától számított 180. napra vonatkozóan kell HIPA záróbevallást beadni</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+<label style="color: white; font-size: 0.9em; white-space: nowrap;">Szünetelés kezdőnapja:</label>
+<input type="date" id="hipa-szuneteles-datum"
+style="padding: 8px 12px; border: none; border-radius: 6px; font-size: 1em; flex: 1; min-width: 180px; max-width: 220px;"
+onchange="számolHIPA()" oninput="számolHIPA()">
+</div>
+<div id="hipa-eredmeny" style="margin-top: 14px; display: none;">
+<div style="background: rgba(255,255,255,0.15); border-radius: 8px; padding: 12px;">
+<div style="color: rgba(255,255,255,0.8); font-size: 0.82em; margin-bottom: 4px;" id="hipa-szoveg"></div>
+<div style="color: white; font-size: 1.4em; font-weight: bold;" id="hipa-hatarido"></div>
+</div>
+</div>
+</div>
+
 </div>
 </div>
 
@@ -1559,6 +2208,71 @@ document.getElementById('osztak-szja').textContent = szja.toLocaleString('hu-HU'
 document.getElementById('osztak-szocho').textContent = szocho.toLocaleString('hu-HU') + ' Ft';
 document.getElementById('osztak-összes-levonás').textContent = összes_levonás.toLocaleString('hu-HU') + ' Ft';
 document.getElementById('osztak-netto').textContent = netto_calc.toLocaleString('hu-HU') + ' Ft';
+}
+
+// HIPA ZÁRÓBEVALLÁS KALKULÁTOR
+function számolHIPA() {
+const input = document.getElementById('hipa-szuneteles-datum');
+const eredmenyDiv = document.getElementById('hipa-eredmeny');
+const szovegDiv = document.getElementById('hipa-szoveg');
+const hatarido = document.getElementById('hipa-hatarido');
+if (!input.value) {
+eredmenyDiv.style.display = 'none';
+return;
+}
+const kezdoNap = new Date(input.value);
+const msPerNap = 24 * 60 * 60 * 1000;
+const hatarNap = new Date(kezdoNap.getTime() + (179 * msPerNap));
+const hónapok = ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const kezdoStr = kezdoNap.getFullYear() + '. ' + hónapok[kezdoNap.getMonth()] + ' ' + kezdoNap.getDate() + '.';
+const hatarStr = hatarNap.getFullYear() + '. ' + hónapok[hatarNap.getMonth()] + ' ' + hatarNap.getDate() + '.';
+eredmenyDiv.style.display = 'block';
+szovegDiv.innerHTML = 'Szünetelés kezdete: <strong>' + kezdoStr + '</strong> → 180. nap:';
+hatarido.textContent = hatarStr;
+}
+
+// CÉGAUTÓADÓ KALKULÁTOR
+let cegautoKorny = '0-4';
+// Adótábla: HAVI díjak!
+const cegautoAdoTabla = {
+'0-50':   { '0-4': 38500, '5': 20000, '6-10': 17500 },
+'51-90':  { '0-4': 51000, '5': 25000, '6-10': 20000 },
+'91-120': { '0-4': 76000, '5': 51000, '6-10': 25000 },
+'120+':   { '0-4': 101000, '5': 76000, '6-10': 51000 }
+};
+function cegautoSetKorny(korny) {
+cegautoKorny = korny;
+['0-4', '5', '6-10'].forEach(k => {
+const btn = document.getElementById(`cegauto-btn-${k}`);
+const active = (k === korny);
+btn.style.background = active ? 'white' : 'transparent';
+btn.style.color = active ? '#059669' : 'white';
+btn.style.borderColor = active ? 'white' : 'rgba(255,255,255,0.4)';
+});
+cegautoSzámol();
+}
+function cegautoSzámol() {
+const kw = parseFloat(document.getElementById('cegauto-kw').value) || 0;
+if (kw === 0) {
+document.getElementById('cegauto-havi').textContent = '0 Ft';
+document.getElementById('cegauto-negyedev').textContent = '0 Ft';
+document.getElementById('cegauto-eves').textContent = '0 Ft';
+document.getElementById('cegauto-kategoria').textContent = '-';
+return;
+}
+let kategoria, kategoriaText;
+if (kw <= 50)       { kategoria = '0-50';   kategoriaText = '0-50 kW'; }
+else if (kw <= 90)  { kategoria = '51-90';  kategoriaText = '51-90 kW'; }
+else if (kw <= 120) { kategoria = '91-120'; kategoriaText = '91-120 kW'; }
+else                { kategoria = '120+';   kategoriaText = '120+ kW'; }
+// Táblázatban HAVI díjak!
+const haviAdo = cegautoAdoTabla[kategoria][cegautoKorny];
+const negyedevesAdo = haviAdo * 3;
+const evesAdo = haviAdo * 12;
+document.getElementById('cegauto-havi').textContent = haviAdo.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('cegauto-negyedev').textContent = negyedevesAdo.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('cegauto-eves').textContent = evesAdo.toLocaleString('hu-HU') + ' Ft';
+document.getElementById('cegauto-kategoria').textContent = kategoriaText;
 }
 </script>
 
